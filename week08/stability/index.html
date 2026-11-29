@@ -3159,11 +3159,11 @@ s^0 &amp; a_0 &amp;
 <div class="arithmatex">\[
 y'''+3y''+2y'+K\,y=K\,x(t)
 \]</div>
-<p>を例にとる。次ページのフィードバック系から出てくる方程式である。零状態（<span class="arithmatex">\(y(0)=y'(0)=y''(0)=0\)</span>）では、微分の公式をくり返し使うと <span class="arithmatex">\(\mathcal{L}[y''']=s^3Y(s)\)</span> となる。両辺を変換すると <span class="arithmatex">\((s^3+3s^2+2s+K)\,Y(s)=K\,X(s)\)</span> なので、伝達関数は</p>
+<p>を例にとる。伝達関数は、<span class="arithmatex">\(x=\delta\)</span> を入れた出力 <span class="arithmatex">\(h\)</span> のラプラス変換である。<span class="arithmatex">\(h\)</span> は <span class="arithmatex">\(h'''+3h''+2h'+K\,h=K\,\delta(t)\)</span> を満たす。零状態なので <span class="arithmatex">\(h\)</span>, <span class="arithmatex">\(h'\)</span>, <span class="arithmatex">\(h''\)</span> の <span class="arithmatex">\(0^-\)</span> の値は <span class="arithmatex">\(0\)</span> で、微分の公式をくり返し使うと <span class="arithmatex">\(\mathcal{L}[h''']=s^3H(s)\)</span> となる。両辺を変換すると <span class="arithmatex">\((s^3+3s^2+2s+K)\,H(s)=K\)</span> なので、伝達関数は</p>
 <div class="arithmatex">\[
-H(s)=\frac{Y(s)}{X(s)}=\frac{K}{s^3+3s^2+2s+K}
+H(s)=\frac{K}{s^3+3s^2+2s+K}
 \]</div>
-<p>である。<span class="arithmatex">\(K\)</span> は外から選んで調整できる定数で、<strong>ゲイン</strong> と呼ぶ。極は特性方程式</p>
+<p>である。この <span class="arithmatex">\(H(s)\)</span> は、次ページのフィードバック系から出てくる伝達関数である。<span class="arithmatex">\(K\)</span> は外から選んで調整できる定数で、<strong>ゲイン</strong> と呼ぶ。極は特性方程式</p>
 <div class="arithmatex">\[
 s^3+3s^2+2s+K=0
 \]</div>

@@ -3424,24 +3424,29 @@ y(t)=(x*h)(t)=\int_0^t x(\tau)\,h(t-\tau)\,d\tau
 \]</div>
 <p>を得る。</p>
 <h3 id="_11">伝達関数</h3>
-<p><span class="arithmatex">\(X(s)=\mathcal{L}[x(t)]\)</span>, <span class="arithmatex">\(Y(s)=\mathcal{L}[y(t)]\)</span> として、LTI システムの出力 <span class="arithmatex">\(y=x*h\)</span> に畳み込み定理を使うと</p>
+<p>零状態のシステムに <span class="arithmatex">\(\delta(t)\)</span> を入れたときの出力が、インパルス応答 <span class="arithmatex">\(h(t)\)</span> だった。そのラプラス変換</p>
 <div class="arithmatex">\[
-Y(s)=H(s)\,X(s),\qquad H(s)=\mathcal{L}[h(t)]=\frac{Y(s)}{X(s)}
+H(s)=\mathcal{L}[h(t)]
 \]</div>
-<p>を得る。<span class="arithmatex">\(H(s)\)</span> を <strong>伝達関数（transfer function）</strong> と呼ぶ。零状態での入出力の比で、入力の選び方に依らない、システムそのものの性質である。</p>
+<p>を <strong>伝達関数（transfer function）</strong> と呼ぶ。<span class="arithmatex">\(h\)</span> はシステムだけで決まるので、<span class="arithmatex">\(H(s)\)</span> も入力の選び方に依らない、システムそのものの性質である。</p>
+<p><span class="arithmatex">\(X(s)=\mathcal{L}[x(t)]\)</span>, <span class="arithmatex">\(Y(s)=\mathcal{L}[y(t)]\)</span> として、零状態の LTI システムの出力 <span class="arithmatex">\(y=x*h\)</span> に畳み込み定理を使うと</p>
+<div class="arithmatex">\[
+Y(s)=H(s)\,X(s)
+\]</div>
+<p>を得る。</p>
 <ul>
-<li><span class="arithmatex">\(x(t)=\delta(t)\)</span> なら <span class="arithmatex">\(X(s)=1\)</span> なので <span class="arithmatex">\(Y(s)=H(s)\)</span>、つまり出力は <span class="arithmatex">\(h(t)\)</span> になる。</li>
+<li><span class="arithmatex">\(x(t)=\delta(t)\)</span> なら <span class="arithmatex">\(X(s)=1\)</span> なので <span class="arithmatex">\(Y(s)=H(s)\)</span> となり、出力は定義どおり <span class="arithmatex">\(h(t)\)</span> である。</li>
 <li>どんな入力でも、<span class="arithmatex">\(X(s)\)</span> に <span class="arithmatex">\(H(s)\)</span> を掛けて逆変換すれば出力が出る。</li>
 </ul>
-<p>ROC が虚軸を含めば、<span class="arithmatex">\(s=i\omega\)</span> と置いた <span class="arithmatex">\(H(i\omega)\)</span> が第4回の周波数応答 <span class="arithmatex">\(H(\omega)\)</span> になる。第1回は伝達関数を <span class="arithmatex">\(G(s)=Y(s)/U(s)\)</span> と書いたが、本講義では <span class="arithmatex">\(u(t)\)</span> をステップ関数に使うので、入力を <span class="arithmatex">\(x\)</span>、伝達関数を <span class="arithmatex">\(H\)</span> と書く。</p>
+<p>ROC が虚軸を含めば、<span class="arithmatex">\(s=i\omega\)</span> と置いた <span class="arithmatex">\(H(i\omega)\)</span> が第4回の周波数応答 <span class="arithmatex">\(H(\omega)\)</span> になる。第1回は伝達関数を <span class="arithmatex">\(G(s)=Y(s)/U(s)\)</span> と書いた。零状態では <span class="arithmatex">\(Y=HX\)</span> なので、比 <span class="arithmatex">\(Y/X\)</span> は入力によらず <span class="arithmatex">\(H\)</span> に等しい。本講義では <span class="arithmatex">\(u(t)\)</span> をステップ関数に使うので、入力を <span class="arithmatex">\(x\)</span>、伝達関数を <span class="arithmatex">\(H\)</span> と書く。</p>
 <h3 id="y2yxt">例：<span class="arithmatex">\(y'+2y=x(t)\)</span> の伝達関数</h3>
-<p>零状態で両辺を変換すると <span class="arithmatex">\((s+2)\,Y(s)=X(s)\)</span> なので</p>
+<p><span class="arithmatex">\(x=\delta\)</span> を入れたときの出力が <span class="arithmatex">\(h\)</span> なので、<span class="arithmatex">\(h\)</span> は <span class="arithmatex">\(h'+2h=\delta(t)\)</span> を満たす。零状態なので <span class="arithmatex">\(h(0^-)=0\)</span> で、微分の公式は <span class="arithmatex">\(\mathcal{L}[h']=sH(s)-h(0^-)=sH(s)\)</span> となる。<span class="arithmatex">\(\mathcal{L}[\delta]=1\)</span>（第6回）と合わせて両辺を変換すると <span class="arithmatex">\((s+2)\,H(s)=1\)</span> なので</p>
 <div class="arithmatex">\[
-H(s)=\frac{Y(s)}{X(s)}=\frac{1}{s+2}
+H(s)=\frac{1}{s+2}
 \quad\Longrightarrow\quad
 h(t)=e^{-2t}
 \]</div>
-<p>となる。前節の図で使ったインパルス応答である。入力 <span class="arithmatex">\(x(t)=e^{-t}\)</span>（<span class="arithmatex">\(X(s)=\frac{1}{s+1}\)</span>）に対する出力は、<span class="arithmatex">\(s\)</span> 領域では <span class="arithmatex">\(Y(s)=\dfrac{1}{(s+1)(s+2)}\)</span>、時間領域では <span class="arithmatex">\(e^{-t}*e^{-2t}\)</span> である。この出力を、時間領域と <span class="arithmatex">\(s\)</span> 領域の両方で求める。</p>
+<p>となる。前節の図で使ったインパルス応答である。初期値は <span class="arithmatex">\(\delta\)</span> を加える直前 <span class="arithmatex">\(0^-\)</span> の値と読む（第6回）。<span class="arithmatex">\(t&gt;0\)</span> では右辺が <span class="arithmatex">\(0\)</span> なので、<span class="arithmatex">\(\delta\)</span> の働きは <span class="arithmatex">\(h(0^+)=1\)</span> への跳びに現れる。入力 <span class="arithmatex">\(x(t)=e^{-t}\)</span>（<span class="arithmatex">\(X(s)=\frac{1}{s+1}\)</span>）に対する出力は、<span class="arithmatex">\(s\)</span> 領域では <span class="arithmatex">\(Y(s)=\dfrac{1}{(s+1)(s+2)}\)</span>、時間領域では <span class="arithmatex">\(e^{-t}*e^{-2t}\)</span> である。この出力を、時間領域と <span class="arithmatex">\(s\)</span> 領域の両方で求める。</p>
 <h3 id="e-te-2t">例：<span class="arithmatex">\(e^{-t}*e^{-2t}\)</span> を定義から求める</h3>
 <p><span class="arithmatex">\(f(t)=e^{-t}\)</span>, <span class="arithmatex">\(g(t)=e^{-2t}\)</span> を畳み込む。<span class="arithmatex">\(e^{-2(t-\tau)}=e^{-2t}e^{2\tau}\)</span> の <span class="arithmatex">\(e^{-2t}\)</span> は <span class="arithmatex">\(\tau\)</span> によらないので、積分の外に出す。</p>
 <div class="arithmatex">\[
@@ -3536,13 +3541,17 @@ A=1,\quad B=-1
 <div class="arithmatex">\[
 y''+2\zeta\omega_n\,y'+\omega_n^2\,y=\omega_n^2\,x(t)
 \]</div>
-<p>初期値を <span class="arithmatex">\(y(0)=y'(0)=0\)</span>（零状態）とすると、微分の公式の初期値の項が消える。</p>
+<p><span class="arithmatex">\(x=\delta\)</span> を入れたときの出力 <span class="arithmatex">\(h\)</span> は</p>
 <div class="arithmatex">\[
-\mathcal{L}[y']=sY(s),\qquad \mathcal{L}[y'']=s^2Y(s)
+h''+2\zeta\omega_n\,h'+\omega_n^2\,h=\omega_n^2\,\delta(t)
 \]</div>
-<p>両辺を変換すると <span class="arithmatex">\((s^2+2\zeta\omega_n s+\omega_n^2)\,Y(s)=\omega_n^2X(s)\)</span> なので</p>
+<p>を満たす。零状態なので <span class="arithmatex">\(h(0^-)=h'(0^-)=0\)</span> で、微分の公式の初期値の項が消える。</p>
 <div class="arithmatex">\[
-H(s)=\frac{Y(s)}{X(s)}=\frac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}
+\mathcal{L}[h']=sH(s),\qquad \mathcal{L}[h'']=s^2H(s)
+\]</div>
+<p>両辺を変換すると <span class="arithmatex">\((s^2+2\zeta\omega_n s+\omega_n^2)\,H(s)=\omega_n^2\)</span> なので</p>
+<div class="arithmatex">\[
+H(s)=\frac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}
 \]</div>
 <p>となる。<span class="arithmatex">\(\omega_n\)</span> を <strong>固有角周波数</strong> と呼ぶ。<span class="arithmatex">\(\zeta=0\)</span> なら角周波数 <span class="arithmatex">\(\omega_n\)</span> で振動し続ける。<span class="arithmatex">\(\zeta\)</span> を <strong>減衰比（damping ratio）</strong> と呼ぶ。<span class="arithmatex">\(y'\)</span> の項（抵抗）の強さを表す。右辺の係数 <span class="arithmatex">\(\omega_n^2\)</span> は <span class="arithmatex">\(H(0)=1\)</span> にするためで、その意味は <a href="../theorems/">ラプラス変換の公式</a> の「初期値定理・最終値定理」と「ステップ応答の定常値」で扱う。</p>
 <h3 id="2_2">2 次系の極</h3>
@@ -3601,7 +3610,7 @@ X(s)=\frac{1}{s}\quad\Longrightarrow\quad Y(s)=\frac{H(s)}{s}
 <h2 id="_14">まとめ</h2>
 <ul>
 <li>入力をパルスに分けて応答を足すと <strong>畳み込み積分</strong> <span class="arithmatex">\(y=x*h\)</span> になる。<span class="arithmatex">\(h(t)\)</span> は <strong>インパルス応答</strong> である。</li>
-<li><strong>畳み込み定理</strong> <span class="arithmatex">\(\mathcal{L}[f*g]=F(s)G(s)\)</span> から <span class="arithmatex">\(Y(s)=H(s)X(s)\)</span> が出る。<strong>伝達関数</strong> <span class="arithmatex">\(H(s)=\mathcal{L}[h(t)]\)</span> は、零状態での入出力の比である。</li>
+<li><strong>伝達関数</strong> <span class="arithmatex">\(H(s)=\mathcal{L}[h(t)]\)</span> は、インパルス応答のラプラス変換である。<strong>畳み込み定理</strong> <span class="arithmatex">\(\mathcal{L}[f*g]=F(s)G(s)\)</span> から、零状態の出力は <span class="arithmatex">\(Y(s)=H(s)X(s)\)</span> となり、<span class="arithmatex">\(X(s)\)</span> に <span class="arithmatex">\(H(s)\)</span> を掛けるだけで求まる。</li>
 <li><strong>2 次系</strong> は減衰比 <span class="arithmatex">\(\zeta\)</span> で不足制動・臨界制動・過制動に分かれ、極の配置もそれぞれ異なる。</li>
 </ul>
 <p>次は <a href="../theorems/">ラプラス変換の公式</a> で、公式の導出、初期値定理・最終値定理、ステップ応答の定常値を扱う。</p>

@@ -2988,17 +2988,17 @@
 </ul>
 <p>たとえば部屋の温度の制御では、制御対象 <span class="arithmatex">\(P\)</span> は部屋で、入力（操作量 <span class="arithmatex">\(v\)</span>）はエアコンの運転の強さ（部屋に送る熱の量）、出力 <span class="arithmatex">\(y\)</span> は室温である。制御器 <span class="arithmatex">\(C\)</span> はエアコンの制御回路で、設定温度（目標値 <span class="arithmatex">\(r\)</span>）と室温の差 <span class="arithmatex">\(e\)</span> から運転の強さ <span class="arithmatex">\(v\)</span> を決める。室温は温度計で測って戻す。</p>
 <h3 id="_3">例：部屋の温度を微分方程式で書く</h3>
-<p>制御対象は微分方程式で表せる。操作量 <span class="arithmatex">\(v\)</span> を入力、出力 <span class="arithmatex">\(y\)</span> とみた伝達関数が <span class="arithmatex">\(P(s)=Y(s)/V(s)\)</span> で、第7回の <span class="arithmatex">\(H(s)=Y(s)/X(s)\)</span> と同じ作り方である。</p>
+<p>制御対象は微分方程式で表せる。操作量 <span class="arithmatex">\(v\)</span> を入力、出力 <span class="arithmatex">\(y\)</span> とみた伝達関数を <span class="arithmatex">\(P(s)\)</span> と書く。第7回と同じく <span class="arithmatex">\(v=\delta\)</span> を入れたときの出力のラプラス変換で、零状態なら <span class="arithmatex">\(Y(s)=P(s)\,V(s)\)</span> が成り立つ。</p>
 <p>部屋の例で書いてみる。外の気温は一定とし、室温 <span class="arithmatex">\(y(t)\)</span> を外の気温からの差で測る。エアコンが単位時間あたりに部屋へ送る熱の量を <span class="arithmatex">\(v(t)\)</span> とする。室温が上がる速さ <span class="arithmatex">\(y'\)</span> は、送った熱で上がる分から、壁を通って外へ逃げる熱で下がる分を引いたものである。逃げる熱は外との温度差 <span class="arithmatex">\(y\)</span> に比例するので</p>
 <div class="arithmatex">\[
 y'(t)=-a\,y(t)+b\,v(t)
 \]</div>
-<p>と書ける。<span class="arithmatex">\(a&gt;0\)</span> は熱の逃げやすさ、<span class="arithmatex">\(b&gt;0\)</span> は暖まりやすさで、どちらも部屋で決まる定数である。熱の収支から、<span class="arithmatex">\(a\)</span> は（壁の熱の通しやすさ）÷（部屋の熱容量）、<span class="arithmatex">\(b\)</span> は 1÷（部屋の熱容量）になる。零状態で両辺を変換すると <span class="arithmatex">\((s+a)\,Y(s)=b\,V(s)\)</span> なので</p>
+<p>と書ける。<span class="arithmatex">\(a&gt;0\)</span> は熱の逃げやすさ、<span class="arithmatex">\(b&gt;0\)</span> は暖まりやすさで、どちらも部屋で決まる定数である。熱の収支から、<span class="arithmatex">\(a\)</span> は（壁の熱の通しやすさ）÷（部屋の熱容量）、<span class="arithmatex">\(b\)</span> は 1÷（部屋の熱容量）になる。零状態で両辺を変換すると <span class="arithmatex">\((s+a)\,Y(s)=b\,V(s)\)</span>、つまり <span class="arithmatex">\(Y(s)=\dfrac{b}{s+a}\,V(s)\)</span> なので</p>
 <div class="arithmatex">\[
-P(s)=\frac{Y(s)}{V(s)}=\frac{b}{s+a}
+P(s)=\frac{b}{s+a}
 \]</div>
-<p>を得る。これが部屋の伝達関数である。</p>
-<p>制御器は、偏差 <span class="arithmatex">\(e\)</span> から操作量 <span class="arithmatex">\(v\)</span> を決める規則であり、その伝達関数が <span class="arithmatex">\(C(s)=V(s)/E(s)\)</span> である。部屋の例で、偏差に比例して運転を強める規則 <span class="arithmatex">\(v(t)=K\,e(t)=K\,\bigl(r(t)-y(t)\bigr)\)</span>（<span class="arithmatex">\(K&gt;0\)</span> は選ぶ定数）を使うと、<span class="arithmatex">\(V(s)=K\,E(s)\)</span> より <span class="arithmatex">\(C(s)=K\)</span> である。規則に微分や積分が入ると <span class="arithmatex">\(C\)</span> は <span class="arithmatex">\(s\)</span> の関数になる（例：<span class="arithmatex">\(v'=K\,e\)</span> なら <span class="arithmatex">\(C(s)=K/s\)</span>）が、本講義では <span class="arithmatex">\(C(s)=K\)</span> だけを使う。</p>
+<p>を得る。これが部屋の伝達関数である。<span class="arithmatex">\(v=\delta\)</span> として <span class="arithmatex">\(h'+a\,h=b\,\delta(t)\)</span> を変換しても、同じ <span class="arithmatex">\(P\)</span> が出る。</p>
+<p>制御器は、偏差 <span class="arithmatex">\(e\)</span> から操作量 <span class="arithmatex">\(v\)</span> を決める規則であり、その伝達関数を <span class="arithmatex">\(C(s)\)</span> と書く（零状態なら <span class="arithmatex">\(V(s)=C(s)\,E(s)\)</span>）。部屋の例で、偏差に比例して運転を強める規則 <span class="arithmatex">\(v(t)=K\,e(t)=K\,\bigl(r(t)-y(t)\bigr)\)</span>（<span class="arithmatex">\(K&gt;0\)</span> は選ぶ定数）を使うと、<span class="arithmatex">\(V(s)=K\,E(s)\)</span> より <span class="arithmatex">\(C(s)=K\)</span> である。規則に微分や積分が入ると <span class="arithmatex">\(C\)</span> は <span class="arithmatex">\(s\)</span> の関数になる（例：<span class="arithmatex">\(v'=K\,e\)</span> なら <span class="arithmatex">\(C(s)=K/s\)</span>）が、本講義では <span class="arithmatex">\(C(s)=K\)</span> だけを使う。</p>
 <p>この <span class="arithmatex">\(v\)</span> を部屋の微分方程式 <span class="arithmatex">\(y'=-a\,y+b\,v\)</span> に入れると</p>
 <div class="arithmatex">\[
 y'=-a\,y+bK\,(r-y)
@@ -3025,9 +3025,9 @@ Y=G\,(R-Y)
 \quad\Longrightarrow\quad
 (1+G)\,Y=G\,R
 \]</div>
-<p>なので</p>
+<p>なので、<span class="arithmatex">\(Y\)</span> は <span class="arithmatex">\(R\)</span> に <span class="arithmatex">\(G/(1+G)\)</span> を掛けたものになる。</p>
 <div class="arithmatex">\[
-T(s)=\frac{Y(s)}{R(s)}=\frac{G(s)}{1+G(s)}
+Y(s)=T(s)\,R(s),\qquad T(s)=\frac{G(s)}{1+G(s)}
 \]</div>
 <p>を得る。<span class="arithmatex">\(T(s)\)</span> を <strong>閉ループ伝達関数</strong> と呼ぶ。目標値 <span class="arithmatex">\(r\)</span> を入力、<span class="arithmatex">\(y\)</span> を出力とみた伝達関数である。部屋の例では、<span class="arithmatex">\(G=CP=\dfrac{bK}{s+a}\)</span> を入れると <span class="arithmatex">\(T=\dfrac{bK}{s+a+bK}\)</span> となる。これは上の微分方程式 <span class="arithmatex">\(y'+(a+bK)\,y=bK\,r\)</span> を零状態で変換したものと一致する。<span class="arithmatex">\(v\)</span> を代入する手順を、s 領域の掛け算で行ったことになる。</p>
 <h3 id="1gs0">特性方程式 <span class="arithmatex">\(1+G(s)=0\)</span></h3>

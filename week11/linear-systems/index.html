@@ -2147,7 +2147,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        伝達関数の極は状態行列の固有値
+        状態空間表現と伝達関数の極
       
     </span>
   </a>
@@ -2885,7 +2885,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        伝達関数の極は状態行列の固有値
+        状態空間表現と伝達関数の極
       
     </span>
   </a>
@@ -2921,80 +2921,111 @@
 
 
 <h1 id="_1">線形系の固有値と平衡点の分類</h1>
-<p>第8回では伝達関数の <strong>極</strong> の位置でシステムの安定性を判定した。本ページでは同じ問いを状態空間の側から立て直し、状態行列 <span class="arithmatex">\(A\)</span> の <strong>固有値</strong> が平衡点のまわりの安定・不安定を決めることを見る（<span class="arithmatex">\(t\to\infty\)</span> での行き先は固有値だけで決まる。ただし有限時間の過渡的な振る舞いの大きさは、固有ベクトルの傾き具合や重根の有無にも依存する ── これは演習1 で確かめる）。最後に、極と固有値が同じものであることを数値で確かめる。</p>
+<p>第8回では伝達関数の極から入出力のBIBO安定を判定した。本ページでは状態空間の自由応答を調べ、固有値から原点の漸近安定と軌道の型を判定する。演習では、各型の時間波形と相平面の軌道を描いて比較する。</p>
 <h2 id="_2">状態空間と平衡点</h2>
-<p>第1回で見たとおり、動的システムは状態ベクトル <span class="arithmatex">\(\mathbf x(t)\in\mathbb R^n\)</span> を使って</p>
+<p>第1回で見た線形時不変系のうち、ここでは1入力・1出力の系を扱う。状態ベクトル <span class="arithmatex">\(\mathbf x(t)\in\mathbb R^n\)</span> を使い、入力を <span class="arithmatex">\(v(t)\)</span>、出力を <span class="arithmatex">\(y(t)\)</span> とすると</p>
 <div class="arithmatex">\[
-\dot{\mathbf x}=A\mathbf x+B u,\qquad y=C\mathbf x+Du
+\dot{\mathbf x}=A\mathbf x+Bv,\qquad y=C\mathbf x+Dv
 \]</div>
-<p>と書ける。入力を切った（<span class="arithmatex">\(u=0\)</span>）ときの振る舞いを <strong>自由応答</strong> といい、これが系そのものの性質を表す。以下では</p>
+<p>と書ける。行列 <span class="arithmatex">\(A,B,C,D\)</span> は時間と入力によらない。第1回では入力を <span class="arithmatex">\(u\)</span> と書いたが、以後の回で <span class="arithmatex">\(u\)</span> はステップ関数に使っているため、ここでは第8回と同じ <span class="arithmatex">\(v\)</span> にそろえる。入力を切った（<span class="arithmatex">\(v=0\)</span>）ときの振る舞いを <strong>自由応答</strong> といい、これが系そのものの性質を表す。以下では</p>
 <div class="arithmatex">\[
 \dot{\mathbf x}=A\mathbf x
 \]</div>
 <p>を扱う。<span class="arithmatex">\(\dot{\mathbf x}=\mathbf 0\)</span> となる点を <strong>平衡点（equilibrium point）</strong> と呼ぶ。線形系では <span class="arithmatex">\(A\mathbf x^{*}=\mathbf 0\)</span> なので、<span class="arithmatex">\(\det A\neq0\)</span> なら平衡点は <strong>原点だけ</strong> である。問題は「原点の近くから出発した状態が、そこへ戻るのか、離れていくのか」である。</p>
 <ul>
-<li><strong>漸近安定（asymptotically stable）</strong>：どの初期値からも <span class="arithmatex">\(\mathbf x(t)\to\mathbf 0\)</span></li>
 <li><strong>安定（リアプノフ安定）</strong>：初期値を十分小さくとれば、その後もずっと小さいまま（ただし <span class="arithmatex">\(\mathbf 0\)</span> に収束するとは限らない）</li>
+<li><strong>漸近安定（asymptotically stable）</strong>：小さなずれが小さく保たれ、最終的に原点へ収束する。線形系ではどの初期値からも <span class="arithmatex">\(\mathbf x(t)\to\mathbf 0\)</span></li>
 <li><strong>不安定（unstable）</strong>：いくら初期値を小さくしても離れていく初期値がある</li>
 </ul>
 <h2 id="_3">行列指数関数による解と固有値</h2>
-<p>スカラーの <span class="arithmatex">\(\dot x=ax\)</span> の解が <span class="arithmatex">\(x(t)=e^{at}x_0\)</span> であったのと同じ形で、行列の場合も</p>
+<p>初期状態を <span class="arithmatex">\(\mathbf x_0=\mathbf x(0)\)</span> とする。第1回で見たとおり、スカラーの <span class="arithmatex">\(\dot x=ax\)</span> の解が <span class="arithmatex">\(x(t)=e^{at}x_0\)</span> であったのと同じ形で、行列の場合も</p>
 <div class="arithmatex">\[
 \boxed{\ \mathbf x(t)=e^{At}\mathbf x_0,\qquad
 e^{At}\equiv\sum_{k=0}^{\infty}\frac{(At)^k}{k!}\ }
 \]</div>
-<p>と書ける。この級数は任意の <span class="arithmatex">\(A\)</span> で収束するが、そのままでは中身が見えない。<span class="arithmatex">\(A\)</span> が対角化可能で <span class="arithmatex">\(A=V\Lambda V^{-1}\)</span>（<span class="arithmatex">\(\Lambda=\mathrm{diag}(\lambda_1,\dots,\lambda_n)\)</span>、<span class="arithmatex">\(V\)</span> の列が固有ベクトル <span class="arithmatex">\(\mathbf v_i\)</span>）と書けるときは、<span class="arithmatex">\(A^k=V\Lambda^kV^{-1}\)</span> より</p>
+<p>と書ける。この級数は任意の <span class="arithmatex">\(A\)</span> で収束する。<span class="arithmatex">\(I\)</span> は単位行列である。固有値 <span class="arithmatex">\(\lambda_i\)</span> と固有ベクトル <span class="arithmatex">\(\mathbf p_i\)</span> は <span class="arithmatex">\(A\mathbf p_i=\lambda_i\mathbf p_i\)</span> を満たす。<span class="arithmatex">\(A\)</span> が対角化可能で <span class="arithmatex">\(A=P\Lambda P^{-1}\)</span>（<span class="arithmatex">\(\Lambda=\mathrm{diag}(\lambda_1,\dots,\lambda_n)\)</span>、<span class="arithmatex">\(P\)</span> の列が固有ベクトル <span class="arithmatex">\(\mathbf p_i\)</span>）と書けるときは、<span class="arithmatex">\(A^k=P\Lambda^kP^{-1}\)</span> より</p>
 <div class="arithmatex">\[
-e^{At}=V\,e^{\Lambda t}\,V^{-1}
-=V\,\mathrm{diag}\!\left(e^{\lambda_1t},\dots,e^{\lambda_nt}\right)V^{-1}
+e^{At}=P\,e^{\Lambda t}\,P^{-1}
+=P\,\mathrm{diag}\!\left(e^{\lambda_1t},\dots,e^{\lambda_nt}\right)P^{-1}
 \]</div>
-<p>となる。初期値を固有ベクトルで展開して <span class="arithmatex">\(\mathbf x_0=\sum_i c_i\mathbf v_i\)</span> とすれば、</p>
+<p>となる。初期値を固有ベクトルで展開して <span class="arithmatex">\(\mathbf x_0=\sum_i c_i\mathbf p_i\)</span> とすれば、係数 <span class="arithmatex">\(c_i\)</span> は初期状態の分解で決まり、</p>
 <div class="arithmatex">\[
-\mathbf x(t)=\sum_{i}c_i\,e^{\lambda_i t}\,\mathbf v_i
+\mathbf x(t)=\sum_{i}c_i\,e^{\lambda_i t}\,\mathbf p_i
 \]</div>
 <p>である。<strong>固有ベクトルの方向ごとに、単純な指数関数で伸び縮みする</strong> ── これが解の正体である。したがって</p>
 <div class="arithmatex">\[
 \text{漸近安定}\iff \mathrm{Re}\,\lambda_i&lt;0\ \ (\forall i)
 \]</div>
-<p>が成り立つ。固有値が複素数 <span class="arithmatex">\(\lambda=\sigma\pm i\omega\)</span> のときは、<span class="arithmatex">\(e^{\sigma t}(\cos\omega t\pm i\sin\omega t)\)</span> となり、<strong>実部 <span class="arithmatex">\(\sigma\)</span> が減衰・増大を、虚部 <span class="arithmatex">\(\omega\)</span> が振動を</strong> 担う。第8回の s 平面での議論とまったく同じ図式である。</p>
-<p>減衰振動子 <span class="arithmatex">\(\ddot y+2\zeta\omega_n\dot y+\omega_n^2y=u\)</span> を状態空間で書くと <span class="arithmatex">\(\mathbf x=(y,\dot y)^{\top}\)</span>、</p>
+<p>が成り立つ。正の実部を持つ固有値が一つでもあれば、原点は不安定である。固有値が複素数 <span class="arithmatex">\(\lambda=\sigma\pm i\omega\)</span> のときは、<span class="arithmatex">\(e^{\sigma t}(\cos\omega t\pm i\sin\omega t)\)</span> となり、<strong>実部 <span class="arithmatex">\(\sigma\)</span> が減衰・増大を、虚部 <span class="arithmatex">\(\omega\)</span> が振動を</strong> 担う。第8回の s 平面での議論とまったく同じ図式である。</p>
+<p>入力のない減衰振動子 <span class="arithmatex">\(\ddot y+2\zeta\omega_n\dot y+\omega_n^2y=0\)</span> を状態空間で書くと <span class="arithmatex">\(\mathbf x=(y,\dot y)^{\top}\)</span>、</p>
 <div class="arithmatex">\[
 A=\begin{pmatrix}0&amp;1\\-\omega_n^2&amp;-2\zeta\omega_n\end{pmatrix}
 \]</div>
-<p>である。<span class="arithmatex">\(\zeta=0.3,\ \omega_n=2\)</span> として、<code>scipy.linalg.expm</code> による数値計算と固有値展開の解析式が一致することを確かめる。</p>
+<p>である。減衰比 <span class="arithmatex">\(\zeta=0.3\)</span>、固有角周波数 <span class="arithmatex">\(\omega_n=2\)</span>、初期状態 <span class="arithmatex">\(\mathbf x_0=(1,0)^\top\)</span> として、<code>scipy.linalg.expm</code> による数値計算と固有値展開の解析式が一致することを確かめる。</p>
+<ul>
+<li><code>np.linalg.eig(A)</code> は固有値と固有ベクトルを返す。第2の返り値の各列が、同じ順番の固有値に対応する。</li>
+<li><code>sla.expm(A*t)</code> は行列指数関数 <span class="arithmatex">\(e^{At}\)</span> を計算する。</li>
+<li><code>np.diag</code> は対角成分を並べた行列を作る。</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">scipy.linalg</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sla</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">zeta</span><span class="p">,</span> <span class="n">wn</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">2.0</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">wn</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="o">*</span><span class="n">zeta</span><span class="o">*</span><span class="n">wn</span><span class="p">]])</span>   <span class="c1"># 減衰振動子</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">w</span><span class="p">,</span> <span class="n">V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eig</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">x0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>                          <span class="c1"># 初期変位 1、初速 0</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">zeta</span><span class="p">,</span> <span class="n">wn</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">2.0</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">wn</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="o">*</span><span class="n">zeta</span><span class="o">*</span><span class="n">wn</span><span class="p">]])</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">w</span><span class="p">,</span> <span class="n">P</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eig</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">x0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">])</span>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;A の固有値: </span><span class="si">{</span><span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">):</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">num</span> <span class="o">=</span> <span class="n">sla</span><span class="o">.</span><span class="n">expm</span><span class="p">(</span><span class="n">A</span><span class="o">*</span><span class="n">t</span><span class="p">)</span> <span class="o">@</span> <span class="n">x0</span>                                    <span class="c1"># 行列指数関数</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">ana</span> <span class="o">=</span> <span class="p">(</span><span class="n">V</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">w</span><span class="o">*</span><span class="n">t</span><span class="p">))</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">V</span><span class="p">)</span> <span class="o">@</span> <span class="n">x0</span><span class="p">)</span><span class="o">.</span><span class="n">real</span>  <span class="c1"># 固有値展開</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;t=</span><span class="si">{</span><span class="n">t</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">: expm=</span><span class="si">{</span><span class="n">num</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">  固有値展開=</span><span class="si">{</span><span class="n">ana</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">  &quot;</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>          <span class="sa">f</span><span class="s2">&quot;誤差=</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">num</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">ana</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>A の固有値: -0.6000+1.9079j, -0.6000-1.9079j
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>t=0.5: expm=+0.618583  固有値展開=+0.618583  誤差=1.11e-16
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>t=1.0: expm=-0.018631  固有値展開=-0.018631  誤差=6.66e-16
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>t=2.0: expm=-0.294431  固有値展開=-0.294431  誤差=1.17e-15
 </code></pre></div>
-<p>両者は機械精度で一致する。固有値は <span class="arithmatex">\(\lambda=-0.6\pm1.9079i\)</span> で、実部 <span class="arithmatex">\(-0.6=-\zeta\omega_n\)</span> が減衰の速さ、虚部 <span class="arithmatex">\(1.9079=\omega_n\sqrt{1-\zeta^2}\)</span> が減衰振動の角周波数にあたる。第7回で 2 次系の過渡応答として求めた量が、そのまま固有値の実部・虚部として現れている。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">for</span> <span class="n">t0</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">):</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">num</span> <span class="o">=</span> <span class="n">sla</span><span class="o">.</span><span class="n">expm</span><span class="p">(</span><span class="n">A</span><span class="o">*</span><span class="n">t0</span><span class="p">)</span> <span class="o">@</span> <span class="n">x0</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">ana</span> <span class="o">=</span> <span class="p">(</span><span class="n">P</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">w</span><span class="o">*</span><span class="n">t0</span><span class="p">))</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">P</span><span class="p">)</span> <span class="o">@</span> <span class="n">x0</span><span class="p">)</span><span class="o">.</span><span class="n">real</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">error</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">num</span><span class="o">-</span><span class="n">ana</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;t=</span><span class="si">{</span><span class="n">t0</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">: expm=</span><span class="si">{</span><span class="n">num</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;固有値展開との差 &lt; 1e-14:&quot;</span><span class="p">,</span> <span class="n">error</span> <span class="o">&lt;</span> <span class="mf">1e-14</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>t=0.5: expm=+0.618583
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>固有値展開との差 &lt; 1e-14: True
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>t=1.0: expm=-0.018631
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>固有値展開との差 &lt; 1e-14: True
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>t=2.0: expm=-0.294431
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>固有値展開との差 &lt; 1e-14: True
+</code></pre></div>
+<p>両者は機械精度で一致する。固有値は <span class="arithmatex">\(\lambda=-0.6\pm1.9079i\)</span> で、実部の符号を反転した減衰率 <span class="arithmatex">\(\zeta\omega_n=0.6\)</span> が減衰の速さ、虚部 <span class="arithmatex">\(1.9079=\omega_n\sqrt{1-\zeta^2}\)</span> が減衰振動の角周波数にあたる。第7回で 2 次系の過渡応答として求めた量が、そのまま固有値の実部・虚部として現れている。</p>
+<p>実際の時間波形と相図も描く。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">tt_linear</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1001</span><span class="p">)</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">state_linear</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">sla</span><span class="o">.</span><span class="n">expm</span><span class="p">(</span><span class="n">A</span><span class="o">*</span><span class="n">t0</span><span class="p">)</span> <span class="o">@</span> <span class="n">x0</span> <span class="k">for</span> <span class="n">t0</span> <span class="ow">in</span> <span class="n">tt_linear</span><span class="p">])</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">tt_linear</span><span class="p">,</span> <span class="n">state_linear</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;$x_1$&quot;</span><span class="p">)</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">tt_linear</span><span class="p">,</span> <span class="n">state_linear</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;$x_2$&quot;</span><span class="p">)</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;$t$&quot;</span><span class="p">)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">state_linear</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">state_linear</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;$x_1$&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;$x_2$&quot;</span><span class="p">)</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<p>次の図は、同じ図を日本語のラベルと軌道の矢印を付けて描き直したものである。</p>
+<figure>
+  <img alt="減衰振動子の時間波形と相図" src="../img/linear_response.png" width="1000" />
+<br />
+<figcaption>初期状態 $(1,0)$、$\zeta=0.3,\omega_n=2$。時間波形は減衰振動し、相平面の軌道は原点へ巻き込む。橙色の点は初期状態、黒い点は平衡点を表す。</figcaption>
+</figure>
 <div class="admonition note">
-<p class="admonition-title">対角化できないとき</p>
-<p>固有値に重複があり固有ベクトルが足りない場合（例：<span class="arithmatex">\(A=\begin{pmatrix}\lambda&amp;1\\0&amp;\lambda\end{pmatrix}\)</span>）は対角化できず、解に <span class="arithmatex">\(t\,e^{\lambda t}\)</span> のような項（ジョルダン標準形に由来する）が現れる。ただし <strong><span class="arithmatex">\(t^k e^{\lambda t}\)</span> も <span class="arithmatex">\(\mathrm{Re}\,\lambda&lt;0\)</span> なら <span class="arithmatex">\(0\)</span> に収束する</strong> ので、「実部がすべて負なら漸近安定」という結論は変わらない。</p>
-<p>注意が要るのは <span class="arithmatex">\(\mathrm{Re}\,\lambda=0\)</span> の固有値が重根のときである。「重根だから発散する」のではなく、<strong>その固有値に <span class="arithmatex">\(2\times2\)</span> 以上のジョルダンブロックがあるかどうか</strong> で分かれる。<span class="arithmatex">\(A=\begin{pmatrix}0&amp;0\\0&amp;0\end{pmatrix}\)</span> は <span class="arithmatex">\(\lambda=0\)</span> の重根だが対角化可能で <span class="arithmatex">\(e^{At}=I\)</span>、<span class="arithmatex">\(\lVert e^{At}\rVert_2\)</span> は <span class="arithmatex">\(t=100\)</span> でも <span class="arithmatex">\(1.0000\)</span> のまま（リアプノフ安定）。一方 <span class="arithmatex">\(A=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\)</span> は同じ固有値でも対角化できず <span class="arithmatex">\(e^{At}=\begin{pmatrix}1&amp;t\\0&amp;1\end{pmatrix}\)</span> となり、<span class="arithmatex">\(\lVert e^{At}\rVert_2\)</span> は <span class="arithmatex">\(t=10\)</span> で <span class="arithmatex">\(10.10\)</span>、<span class="arithmatex">\(t=100\)</span> で <span class="arithmatex">\(100.01\)</span> と <span class="arithmatex">\(t\)</span> に比例して増大する（不安定）。<code>scipy.linalg.expm</code> は対角化を使わないアルゴリズム（スケーリングとパデ近似）なので、こうした場合でも正しく計算できる。</p>
+<p class="admonition-title">対角化できない場合と虚軸上の固有値</p>
+<p>対角化できない場合には <span class="arithmatex">\(t^k e^{\lambda t}\)</span> のような項も現れるが、すべての固有値の実部が負なら0へ収束する。実部0の固有値がある場合は、その実部の符号だけでは安定性を決められない。</p>
 </div>
 <h2 id="2-5">2 次元系の 5 つの型</h2>
+<p>状態 <span class="arithmatex">\((x_1,x_2)\)</span> を点として表す平面を <strong>相平面</strong> と呼ぶ。横軸を <span class="arithmatex">\(x_1\)</span>、縦軸を <span class="arithmatex">\(x_2\)</span> とし、状態の時間変化を軌道として描く。軌道上の矢印は時間が進む向きを表す。分類に使う <strong>トレース</strong> <span class="arithmatex">\(\mathrm{tr}\,A\)</span> は対角成分の和、<strong>行列式</strong> <span class="arithmatex">\(\det A\)</span> は <span class="arithmatex">\(2\times2\)</span> 行列では <span class="arithmatex">\(a_{11}a_{22}-a_{12}a_{21}\)</span> である。<strong>判別式</strong> を <span class="arithmatex">\(\Delta=(\mathrm{tr}\,A)^2-4\det A\)</span> とする。</p>
 <p><span class="arithmatex">\(n=2\)</span> のときは相平面 <span class="arithmatex">\((x_1,x_2)\)</span> に軌道を描けるので、固有値と幾何が直接見比べられる。固有値の組み合わせによって、平衡点は次の型に分かれる。</p>
 <table>
 <thead>
 <tr>
 <th>固有値</th>
 <th>型</th>
+<th>原点の安定性</th>
 <th>振る舞い</th>
 </tr>
 </thead>
@@ -3002,124 +3033,269 @@ A=\begin{pmatrix}0&amp;1\\-\omega_n^2&amp;-2\zeta\omega_n\end{pmatrix}
 <tr>
 <td><span class="arithmatex">\(\lambda_2&lt;\lambda_1&lt;0\)</span>（実）</td>
 <td><strong>安定結節点（node）</strong></td>
-<td>すべての軌道が原点へ。遅い固有ベクトル方向に沿って入る</td>
+<td>漸近安定</td>
+<td>すべての軌道が原点へ。一般の軌道は遅い固有ベクトル方向に沿って入る</td>
 </tr>
 <tr>
 <td><span class="arithmatex">\(0&lt;\lambda_1&lt;\lambda_2\)</span>（実）</td>
 <td><strong>不安定結節点</strong></td>
+<td>不安定</td>
 <td>すべての軌道が原点から出る</td>
 </tr>
 <tr>
 <td><span class="arithmatex">\(\lambda_1&lt;0&lt;\lambda_2\)</span>（実）</td>
 <td><strong>鞍点（saddle）</strong></td>
+<td>不安定</td>
 <td>一方向からは入り、別方向へ出ていく（常に不安定）</td>
 </tr>
 <tr>
-<td><span class="arithmatex">\(\lambda=\pm i\omega\)</span>（純虚）</td>
+<td><span class="arithmatex">\(\lambda=\pm i\omega,\ \omega&gt;0\)</span>（純虚）</td>
 <td><strong>渦心（center）</strong></td>
+<td>安定（漸近安定でない）</td>
 <td>原点のまわりを回り続ける（周期解）</td>
 </tr>
 <tr>
-<td><span class="arithmatex">\(\lambda=\sigma\pm i\omega,\ \sigma\neq0\)</span></td>
+<td><span class="arithmatex">\(\lambda=\sigma\pm i\omega,\ \omega&gt;0,\ \sigma\neq0\)</span></td>
 <td><strong>焦点（spiral / focus）</strong></td>
+<td><span class="arithmatex">\(\sigma&lt;0\)</span> なら漸近安定、<span class="arithmatex">\(\sigma&gt;0\)</span> なら不安定</td>
 <td>回りながら <span class="arithmatex">\(\sigma&lt;0\)</span> なら収束、<span class="arithmatex">\(\sigma&gt;0\)</span> なら発散</td>
 </tr>
 </tbody>
 </table>
+<p>漸近安定は安定に含まれる。渦心は近くの軌道が近くにとどまるので安定だが、原点へ収束しないため漸近安定ではない。</p>
+<ul>
+<li><code>np.meshgrid</code> は2つの座標の列から平面上の格子を作る。</li>
+<li><code>ax.streamplot</code> は、格子上で指定した速度の向きに沿って流線を描く。</li>
+</ul>
+<p>次のコードは、安定結節点の相図と、初期状態 <span class="arithmatex">\((1,0)\)</span> からの時間波形を描く。相図の曲線と時間波形は同じ解 <span class="arithmatex">\(\mathbf x(t)=e^{At}\mathbf x_0\)</span> を表す。他の型も行列と時間範囲を入れ替えて同じように描ける。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">Xg</span><span class="p">,</span> <span class="n">Yg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">g</span><span class="p">)</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">M_phase</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="o">-</span><span class="mf">3.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.</span><span class="p">]])</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">Ug</span> <span class="o">=</span> <span class="n">M_phase</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">Xg</span> <span class="o">+</span> <span class="n">M_phase</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="n">Yg</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">Vg</span> <span class="o">=</span> <span class="n">M_phase</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">Xg</span> <span class="o">+</span> <span class="n">M_phase</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="n">Yg</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">TP</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">401</span><span class="p">)</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">XP</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">sla</span><span class="o">.</span><span class="n">expm</span><span class="p">(</span><span class="n">M_phase</span><span class="o">*</span><span class="n">t</span><span class="p">)</span> <span class="o">@</span> <span class="p">[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">TP</span><span class="p">])</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">streamplot</span><span class="p">(</span><span class="n">Xg</span><span class="p">,</span> <span class="n">Yg</span><span class="p">,</span> <span class="n">Ug</span><span class="p">,</span> <span class="n">Vg</span><span class="p">)</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">XP</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">XP</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">TP</span><span class="p">,</span> <span class="n">XP</span><span class="p">)</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;$x_1$&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;$x_2$&quot;</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;$t$&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;state&quot;</span><span class="p">)</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">([</span><span class="s2">&quot;$x_1$&quot;</span><span class="p">,</span> <span class="s2">&quot;$x_2$&quot;</span><span class="p">])</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
 <figure>
   <img alt="2 次元線形系の 5 つの相図" src="../img/phase_portraits.png" width="900" />
 <br />
 <figcaption>2 次元線形系 $\dot{\mathbf x}=A\mathbf x$ の相図。破線は固有ベクトルの方向で、緑が $\lambda&lt;0$（その方向には縮む）、赤が $\lambda&gt;0$（伸びる）。安定結節点では両方向とも縮むのですべての軌道が原点へ集まり、鞍点では一方向に縮んで別方向に伸びるため軌道が双曲線状になる。渦心と安定焦点は固有値が複素数で固有ベクトルの実方向がないため破線を描いていない ── 回転が生じるのは虚部があるからである。</figcaption>
 </figure>
+<ul>
+<li><code>np.trace</code> はトレース、<code>np.linalg.det</code> は行列式を求める。</li>
+<li><code>np.linalg.eigvals</code> は固有値だけを返す。</li>
+<li><code>np.real_if_close</code> は、虚部が丸め誤差程度の配列を実数の配列へ直す。</li>
+</ul>
 <p>5 つの行列について、トレース・行列式・判別式・固有値を計算する。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">systems</span> <span class="o">=</span> <span class="p">[</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="p">(</span><span class="s2">&quot;安定結節点&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="o">-</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.0</span><span class="p">]])),</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="p">(</span><span class="s2">&quot;不安定結節点&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]])),</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="p">(</span><span class="s2">&quot;鞍点&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])),</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="p">(</span><span class="s2">&quot;渦心&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]])),</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="p">(</span><span class="s2">&quot;安定焦点&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">]])),</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">]</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">M</span> <span class="ow">in</span> <span class="n">systems</span><span class="p">:</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">ev</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real_if_close</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigvals</span><span class="p">(</span><span class="n">M</span><span class="p">))</span>  <span class="c1"># 実の固有値は実数で表示</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="n">tr</span><span class="p">,</span> <span class="n">det</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">M</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">det</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;tr=</span><span class="si">{</span><span class="n">tr</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2">  det=</span><span class="si">{</span><span class="n">det</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">  tr^2-4det=</span><span class="si">{</span><span class="n">tr</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">4</span><span class="o">*</span><span class="n">det</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2"> &quot;</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>          <span class="sa">f</span><span class="s2">&quot;lambda=</span><span class="si">{</span><span class="n">ev</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">ev</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">systems</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="p">(</span><span class="s2">&quot;安定結節点&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="o">-</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.0</span><span class="p">]])),</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="p">(</span><span class="s2">&quot;不安定結節点&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]])),</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="p">(</span><span class="s2">&quot;鞍点&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])),</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="p">(</span><span class="s2">&quot;渦心&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]])),</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="p">(</span><span class="s2">&quot;安定焦点&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">]])),</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="p">]</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">M</span> <span class="ow">in</span> <span class="n">systems</span><span class="p">:</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="n">ev</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real_if_close</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigvals</span><span class="p">(</span><span class="n">M</span><span class="p">))</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="n">tr</span><span class="p">,</span> <span class="n">det</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">M</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">det</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="n">delta</span> <span class="o">=</span> <span class="n">tr</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">4</span><span class="o">*</span><span class="n">det</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: tr=</span><span class="si">{</span><span class="n">tr</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2">, det=</span><span class="si">{</span><span class="n">det</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">, &quot;</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>          <span class="sa">f</span><span class="s2">&quot;Δ=</span><span class="si">{</span><span class="n">delta</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">, λ=</span><span class="si">{</span><span class="n">ev</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">,</span><span class="si">{</span><span class="n">ev</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>tr=-6.0  det=+8.00  tr^2-4det=+4.00 lambda=-2.00, -4.00 -&gt; 安定結節点
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>tr=+4.0  det=+3.00  tr^2-4det=+4.00 lambda=+3.00, +1.00 -&gt; 不安定結節点
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>tr=+2.0  det=-3.00  tr^2-4det=+16.00 lambda=+3.00, -1.00 -&gt; 鞍点
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>tr=+0.0  det=+4.00  tr^2-4det=-16.00 lambda=+0.00+2.00j, +0.00-2.00j -&gt; 渦心
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>tr=-1.0  det=+4.25  tr^2-4det=-16.00 lambda=-0.50+2.00j, -0.50-2.00j -&gt; 安定焦点
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>安定結節点: tr=-6.0, det=+8.00, Δ=+4.00, λ=-2.00,-4.00
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>不安定結節点: tr=+4.0, det=+3.00, Δ=+4.00, λ=+3.00,+1.00
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>鞍点: tr=+2.0, det=-3.00, Δ=+16.00, λ=+3.00,-1.00
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>渦心: tr=+0.0, det=+4.00, Δ=-16.00, λ=+0.00+2.00j,+0.00-2.00j
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>安定焦点: tr=-1.0, det=+4.25, Δ=-16.00, λ=-0.50+2.00j,-0.50-2.00j
 </code></pre></div>
+<p>各行列について、同じ解の相図と時間波形を並べる。初期状態は <span class="arithmatex">\(\mathbf x_0=(1,0)^\top\)</span> にそろえ、型に応じて時間範囲を変える。鞍点では、安定固有ベクトル方向の初期状態 <span class="arithmatex">\((1,-1)^\top/\sqrt2\)</span> からの解も加える。</p>
+<ul>
+<li><code>ax.inset_axes</code> は、既存のグラフの内部に小窓を作る。引数は左端・下端・幅・高さを、元のグラフに対する比で指定する。</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">durations</span> <span class="o">=</span> <span class="p">(</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">)</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">for</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">M</span><span class="p">),</span> <span class="n">duration</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">systems</span><span class="p">,</span> <span class="n">durations</span><span class="p">):</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">tp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">duration</span><span class="p">,</span> <span class="mi">801</span><span class="p">)</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">xp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">sla</span><span class="o">.</span><span class="n">expm</span><span class="p">(</span><span class="n">M</span><span class="o">*</span><span class="n">t</span><span class="p">)</span> <span class="o">@</span> <span class="p">[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tp</span><span class="p">])</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">lim</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.1</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">xp</span><span class="p">)))</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="n">g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">lim</span><span class="p">,</span> <span class="n">lim</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    <span class="n">Xg</span><span class="p">,</span> <span class="n">Yg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">g</span><span class="p">)</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="n">Ug</span> <span class="o">=</span> <span class="n">M</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">Xg</span> <span class="o">+</span> <span class="n">M</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="n">Yg</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    <span class="n">Vg</span> <span class="o">=</span> <span class="n">M</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">Xg</span> <span class="o">+</span> <span class="n">M</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="n">Yg</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">12.5</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">streamplot</span><span class="p">(</span><span class="n">Xg</span><span class="p">,</span> <span class="n">Yg</span><span class="p">,</span> <span class="n">Ug</span><span class="p">,</span> <span class="n">Vg</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;0.75&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xp</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">xp</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;tab:blue&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">xp</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;o&quot;</span><span class="p">,</span> <span class="n">mfc</span><span class="o">=</span><span class="s2">&quot;white&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;tab:blue&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">xp</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;s&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;tab:blue&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;ko&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">tp</span><span class="p">,</span> <span class="n">xp</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;tab:blue&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;$x_1$&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">tp</span><span class="p">,</span> <span class="n">xp</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;tab:blue&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;$x_2$&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;鞍点&quot;</span><span class="p">:</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>        <span class="n">xs0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.</span><span class="p">])</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>        <span class="n">xs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">sla</span><span class="o">.</span><span class="n">expm</span><span class="p">(</span><span class="n">M</span><span class="o">*</span><span class="n">t</span><span class="p">)</span> <span class="o">@</span> <span class="n">xs0</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tp</span><span class="p">])</span>
+<a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a>        <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xs</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">xs</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;tab:green&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a>        <span class="n">inset</span> <span class="o">=</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">inset_axes</span><span class="p">([</span><span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.52</span><span class="p">,</span> <span class="mf">0.42</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">])</span>
+<a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a>        <span class="n">inset</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">tp</span><span class="p">,</span> <span class="n">xs</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;tab:green&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a>        <span class="n">inset</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">tp</span><span class="p">,</span> <span class="n">xs</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;tab:green&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a>        <span class="n">inset</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;stable direction&quot;</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;$t$&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a>        <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">4.3</span><span class="p">)</span>
+<a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a>    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;$x_1$&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;$x_2$&quot;</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="s2">&quot;equal&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a>    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;$t$&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;state&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a>    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<a id="__codelineno-8-30" name="__codelineno-8-30" href="#__codelineno-8-30"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<p>次の図は、同じ図を日本語のラベルを付けて描き直したものである。青の軌道と青の時間波形は同じ解を示し、実線が <span class="arithmatex">\(x_1\)</span>、破線が <span class="arithmatex">\(x_2\)</span> である。○は開始、■は終了を表す。灰色の流線は、周囲の状態での速度の向きを示す。</p>
+<figure>
+  <img alt="安定結節点の相図と時間波形" src="../img/phase_time_stable_node.png" width="1000" />
+<br />
+<figcaption>安定結節点の例。両成分は振動せずに0へ近づく。</figcaption>
+</figure>
+<figure>
+  <img alt="不安定結節点の相図と時間波形" src="../img/phase_time_unstable_node.png" width="1000" />
+<br />
+<figcaption>不安定結節点の例。両成分は振動せずに増大する。</figcaption>
+</figure>
+<figure>
+  <img alt="鞍点の相図と時間波形" src="../img/phase_time_saddle.png" width="1000" />
+<br />
+<figcaption>鞍点の例。青の解は原点から離れるが、安定方向の初期状態 $(1,-1)^\top/\sqrt2$ からの緑の解は原点へ近づく。右の小窓は緑の解の時間波形である。</figcaption>
+</figure>
+<figure>
+  <img alt="渦心の相図と時間波形" src="../img/phase_time_center.png" width="1000" />
+<br />
+<figcaption>渦心の例。両成分は振幅を保って振動する。</figcaption>
+</figure>
+<figure>
+  <img alt="安定焦点の相図と時間波形" src="../img/phase_time_stable_focus.png" width="1000" />
+<br />
+<figcaption>安定焦点の例。両成分は振動しながら0へ近づく。</figcaption>
+</figure>
 <p>固有値を見れば型は分かるが、実は <strong>固有値を計算しなくても</strong> トレースと行列式だけで分類できる。上の表をよく見ると、<span class="arithmatex">\(\det\)</span> の符号・<span class="arithmatex">\(\mathrm{tr}\)</span> の符号・<span class="arithmatex">\(\mathrm{tr}^2-4\det\)</span> の符号の 3 つで型が決まっていることが読み取れる（ちょうど <span class="arithmatex">\(0\)</span> になる退化した場合については次節で触れる）。</p>
 <div class="admonition note">
 <p class="admonition-title">固有値の表示を揃える</p>
 <p>NumPy の版によっては、<code>np.linalg.eigvals</code> が実の固有値も <code>-2.00+0.00j</code> のような虚部 <span class="arithmatex">\(0\)</span> の複素数で返す。上のコードの <code>np.real_if_close</code> は、虚部がすべて丸め誤差程度なら実数の配列に直す関数で、どの版でも同じ表示になるように使った。渦心・安定焦点の固有値は複素数のまま残る。</p>
 </div>
 <h2 id="_4">トレース–行列式平面</h2>
-<p><span class="arithmatex">\(2\times2\)</span> 行列の特性方程式は</p>
+<p><span class="arithmatex">\(2\times2\)</span> 行列の特性方程式とその解は</p>
 <div class="arithmatex">\[
 \lambda^2-(\mathrm{tr}\,A)\,\lambda+\det A=0,
 \qquad
-\lambda_{1,2}=\frac{\mathrm{tr}\,A\pm\sqrt{(\mathrm{tr}\,A)^2-4\det A}}{2}
+\lambda_{1,2}=\frac{\mathrm{tr}\,A\pm\sqrt\Delta}{2}
 \]</div>
-<p>である。すなわち <span class="arithmatex">\(\lambda_1+\lambda_2=\mathrm{tr}\,A\)</span>、<span class="arithmatex">\(\lambda_1\lambda_2=\det A\)</span>。この 2 つだけで分類が完結する。</p>
+<p>である。ここで <span class="arithmatex">\(\Delta=(\mathrm{tr}\,A)^2-4\det A\)</span> は、この2次方程式の <strong>判別式</strong> である。行列式は <span class="arithmatex">\(\det A\)</span> と書く。すなわち <span class="arithmatex">\(\lambda_1+\lambda_2=\mathrm{tr}\,A\)</span>、<span class="arithmatex">\(\lambda_1\lambda_2=\det A\)</span>。この 2 つだけで分類が完結する。</p>
 <ul>
 <li><span class="arithmatex">\(\det A&lt;0\)</span> → 固有値は実数で異符号 → <strong>鞍点</strong>（必ず不安定）</li>
-<li><span class="arithmatex">\(\det A&gt;0\)</span> かつ <span class="arithmatex">\((\mathrm{tr}\,A)^2-4\det A&gt;0\)</span> → 実数で同符号 → <strong>結節点</strong>（<span class="arithmatex">\(\mathrm{tr}\,A&lt;0\)</span> なら安定、<span class="arithmatex">\(&gt;0\)</span> なら不安定）</li>
-<li><span class="arithmatex">\((\mathrm{tr}\,A)^2-4\det A&lt;0\)</span> → 複素共役 → <strong>焦点</strong>（<span class="arithmatex">\(\mathrm{tr}\,A&lt;0\)</span> なら安定、<span class="arithmatex">\(&gt;0\)</span> なら不安定）</li>
+<li><span class="arithmatex">\(\det A&gt;0\)</span> かつ <span class="arithmatex">\((\mathrm{tr}\,A)^2-4\det A&gt;0\)</span> → 実数で同符号 → <strong>結節点</strong>（<span class="arithmatex">\(\mathrm{tr}\,A&lt;0\)</span> なら漸近安定、<span class="arithmatex">\(&gt;0\)</span> なら不安定）</li>
+<li><span class="arithmatex">\((\mathrm{tr}\,A)^2-4\det A&lt;0\)</span> かつ <span class="arithmatex">\(\mathrm{tr}\,A\neq0\)</span> → 複素共役 → <strong>焦点</strong>（<span class="arithmatex">\(\mathrm{tr}\,A&lt;0\)</span> なら漸近安定、<span class="arithmatex">\(&gt;0\)</span> なら不安定）</li>
 <li><span class="arithmatex">\(\mathrm{tr}\,A=0\)</span> かつ <span class="arithmatex">\(\det A&gt;0\)</span> → 純虚数 → <strong>渦心</strong></li>
 </ul>
-<p>まとめると、<strong>漸近安定 <span class="arithmatex">\(\iff\)</span> <span class="arithmatex">\(\mathrm{tr}\,A&lt;0\)</span> かつ <span class="arithmatex">\(\det A&gt;0\)</span></strong>（2 次元の場合）である。これは第8回のラウス・フルビッツ判別を <span class="arithmatex">\(n=2\)</span> に適用したときの条件 <span class="arithmatex">\(a_1&gt;0,\ a_2&gt;0\)</span> と同じものである。</p>
-<p>上の 4 つが尽くしているのは、<span class="arithmatex">\(\det A\neq0\)</span> かつ <span class="arithmatex">\((\mathrm{tr}\,A)^2-4\det A\neq0\)</span> という <strong>退化していない</strong> 場合である。<span class="arithmatex">\(\det A=0\)</span> なら固有値の一方が <span class="arithmatex">\(0\)</span> で、平衡点は原点だけでなく直線状に並ぶ（<span class="arithmatex">\(A\mathbf x=\mathbf 0\)</span> の解空間が 1 次元以上）。<span class="arithmatex">\((\mathrm{tr}\,A)^2-4\det A=0\)</span> の重根の場合は、固有ベクトルが 2 本そろうか 1 本しかないかで <strong>星型結節点</strong> と <strong>退化結節点</strong> に分かれ、<span class="arithmatex">\(\mathrm{tr}\,A\)</span> と <span class="arithmatex">\(\det A\)</span> の 2 数だけでは区別がつかない。いずれも次の図では境界線（放物線と横軸）そのものにあたる。</p>
+<p>まとめると、<strong>漸近安定 <span class="arithmatex">\(\iff\)</span> <span class="arithmatex">\(\mathrm{tr}\,A&lt;0\)</span> かつ <span class="arithmatex">\(\det A&gt;0\)</span></strong>（2 次元の場合）である。特性方程式を第8回と同じ形で書くと、</p>
+<div class="arithmatex">\[
+\lambda^2+a_1\lambda+a_2=0,\qquad
+a_1=-\mathrm{tr}\,A,\quad a_2=\det A
+\]</div>
+<p>となる。したがって、これは第8回のラウス・フルビッツ判別を <span class="arithmatex">\(n=2\)</span> に適用したときの条件 <span class="arithmatex">\(a_1&gt;0,\ a_2&gt;0\)</span> と同じものである。</p>
+<p>上の 4 つが尽くしているのは、<span class="arithmatex">\(\det A\neq0\)</span> かつ <span class="arithmatex">\((\mathrm{tr}\,A)^2-4\det A\neq0\)</span> という <strong>退化していない</strong> 場合である。<span class="arithmatex">\(\det A=0\)</span> なら固有値の一方が <span class="arithmatex">\(0\)</span> で、平衡点は原点だけではなく、直線または平面全体に広がる（<span class="arithmatex">\(A\mathbf x=\mathbf 0\)</span> の解空間が 1 次元以上）。<span class="arithmatex">\(\det A\neq0\)</span> かつ <span class="arithmatex">\((\mathrm{tr}\,A)^2-4\det A=0\)</span> の重根の場合は、固有ベクトルが 2 本そろうか 1 本しかないかで <strong>星型結節点</strong> と <strong>退化結節点</strong> に分かれ、<span class="arithmatex">\(\mathrm{tr}\,A\)</span> と <span class="arithmatex">\(\det A\)</span> の 2 数だけでは区別がつかない。いずれも次の図では境界線（放物線と横軸）そのものにあたる。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">trace_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">601</span><span class="p">)</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">trace_grid</span><span class="p">,</span> <span class="n">trace_grid</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span> <span class="s2">&quot;k--&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;gray&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;gray&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">M</span> <span class="ow">in</span> <span class="n">systems</span><span class="p">:</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">M</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">det</span><span class="p">(</span><span class="n">M</span><span class="p">),</span> <span class="s2">&quot;o&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;example&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;trace&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;determinant&quot;</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<p>次の図は、同じ境界線と例の点に、日本語の領域名と色を付けて描き直したものである。</p>
 <figure>
   <img alt="トレース–行列式平面による平衡点の分類" src="../img/trace_det.png" width="820" />
 <br />
 <figcaption>トレース–行列式平面。横軸 $\mathrm{tr}\,A=\lambda_1+\lambda_2$、縦軸 $\det A=\lambda_1\lambda_2$ の 2 つの数だけで、境界線上を除いた各領域の平衡点の型が決まる。放物線 $(\mathrm{tr}A)^2-4\det A=0$ が実固有値（結節点）と複素固有値（焦点）の境目で、$\det A=0$ の下側はすべて鞍点。左半分（$\mathrm{tr}A&lt;0$）の $\det A&gt;0$ の領域だけが漸近安定である。黒丸は前節の 5 つの例で、それぞれ対応する領域に落ちている。$\mathrm{tr}A=0$ の縦線（灰色）上の $\det A&gt;0$ が渦心 ── 面積ゼロの「きわどい」集合であることに注意。</figcaption>
 </figure>
-<div class="admonition warning">
-<p class="admonition-title">境界はきわどい</p>
-<p>渦心は <span class="arithmatex">\(\mathrm{tr}\,A=0\)</span> という <strong>面積ゼロの線の上</strong> にしか存在しない。<span class="arithmatex">\(A\)</span> の成分をほんのわずか動かせば、たちまち安定焦点か不安定焦点に転げ落ちる。同じことは重根の境界（放物線上）にも言える。実際のシステムはパラメータに誤差やモデル化されていない効果を含むので、<strong>境界上の分類は「そこにいる」と信用してはいけない</strong>。この点は、後のページで非線形系の線形化を扱うときに決定的な意味をもつ。</p>
+<div class="admonition note">
+<p class="admonition-title">分類の境界</p>
+<p><span class="arithmatex">\(\det A=0\)</span>、<span class="arithmatex">\(\Delta=0\)</span> の場合は、この表の条件だけでは型を決められない。重根の境界がすべて安定・不安定の境界というわけではない。また実部が0の固有値があるときの非線形系の判定は、後のページで扱う。</p>
 </div>
-<h2 id="_5">伝達関数の極は状態行列の固有値</h2>
-<p>状態空間表現から伝達関数を作るには、<span class="arithmatex">\(\dot{\mathbf x}=A\mathbf x+Bu\)</span>、<span class="arithmatex">\(y=C\mathbf x+Du\)</span> を（初期値 <span class="arithmatex">\(\mathbf 0\)</span> で）ラプラス変換して <span class="arithmatex">\(\mathbf X(s)\)</span> を消去すればよい。</p>
+<h2 id="_5">状態空間表現と伝達関数の極</h2>
+<p>第7回と同じく、伝達関数 <span class="arithmatex">\(G(s)\)</span> は零状態でのインパルス応答のラプラス変換で定義する。入力 <span class="arithmatex">\(v\)</span> によらないシステムの性質である。初期状態を0とし、状態空間表現をラプラス変換する。<span class="arithmatex">\(V(s)\)</span> は入力 <span class="arithmatex">\(v(t)\)</span> の変換、<span class="arithmatex">\(\mathbf X(s)\)</span> は状態の変換である。</p>
 <div class="arithmatex">\[
-s\mathbf X=A\mathbf X+BU
-\quad\Longrightarrow\quad
-\mathbf X=(sI-A)^{-1}BU
+\dot{\mathbf x}=A\mathbf x+Bv\quad\Longrightarrow\quad s\mathbf X=A\mathbf X+BV
 \]</div>
 <div class="arithmatex">\[
-\boxed{\ G(s)=\frac{Y(s)}{U(s)}=C(sI-A)^{-1}B+D\ }
+\mathbf X=(sI-A)^{-1}BV
 \]</div>
-<p>逆行列の公式 <span class="arithmatex">\((sI-A)^{-1}=\dfrac{\mathrm{adj}(sI-A)}{\det(sI-A)}\)</span> より、<span class="arithmatex">\(G(s)\)</span> の分母は <strong><span class="arithmatex">\(\det(sI-A)\)</span> ＝ <span class="arithmatex">\(A\)</span> の特性多項式</strong> である。つまり</p>
+<p>出力の式 <span class="arithmatex">\(Y=C\mathbf X+DV\)</span> へ代入すると、</p>
 <div class="arithmatex">\[
-\text{伝達関数の極}\ =\ A\ \text{の固有値}
+Y(s)=G(s)V(s),\qquad G(s)=C(sI-A)^{-1}B+D
 \]</div>
-<p>が成り立つ（分子と共通因子が相殺しない限り）。先ほどの減衰振動子で確かめる。入力を加速度に加える形（<span class="arithmatex">\(B=(0,1)^{\top}\)</span>）、出力を変位（<span class="arithmatex">\(C=(1,0)\)</span>）とする。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">scipy.signal</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]])</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]])</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">]])</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">num</span><span class="p">,</span> <span class="n">den</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">ss2tf</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">D</span><span class="p">)</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">poles</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort_complex</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">roots</span><span class="p">(</span><span class="n">den</span><span class="p">))</span>          <span class="c1"># 伝達関数の極</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">eigs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort_complex</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigvals</span><span class="p">(</span><span class="n">A</span><span class="p">))</span>    <span class="c1"># A の固有値</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;分母多項式:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">den</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;伝達関数の極:&quot;</span><span class="p">,</span> <span class="n">poles</span><span class="p">)</span>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;A の固有値  :&quot;</span><span class="p">,</span> <span class="n">eigs</span><span class="p">)</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;最大差 = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">poles</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">eigs</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<p>となる。インパルス入力では <span class="arithmatex">\(V(s)=1\)</span> なので、この <span class="arithmatex">\(G\)</span> が定義のインパルス応答の変換と一致する。<span class="arithmatex">\(\det(sI-A)\)</span> は <span class="arithmatex">\(A\)</span> の特性多項式であり、特性方程式</p>
+<div class="arithmatex">\[
+\det(sI-A)=0
+\]</div>
+<p>の根が <span class="arithmatex">\(A\)</span> の固有値である。未約分の分母には <span class="arithmatex">\(\det(sI-A)\)</span> を取れるが、その根のうち分子と相殺されずに残るものが伝達関数の極である。<strong>極零相殺がない場合に、伝達関数の極と <span class="arithmatex">\(A\)</span> の固有値が一致する。</strong></p>
+<p><strong>極零相殺</strong>とは、伝達関数の分子と分母にある共通因子を約分することである。例えば、</p>
+<div class="arithmatex">\[
+G(s)=\frac{s+1}{(s+1)(s+2)}=\frac{1}{s+2}
+\]</div>
+<p>では、共通因子 <span class="arithmatex">\(s+1\)</span> が約分される。約分後の極は <span class="arithmatex">\(s=-2\)</span> だけで、<span class="arithmatex">\(s=-1\)</span> は伝達関数の極として現れない。未約分の分母が <span class="arithmatex">\(\det(sI-A)\)</span> であれば、約分された根も <span class="arithmatex">\(A\)</span> の固有値としては残る。このため、伝達関数の極と状態行列の固有値の一致には、相殺がないという条件が必要になる。</p>
+<p>減衰振動子に入力 <span class="arithmatex">\(v\)</span> を加えた方程式</p>
+<div class="arithmatex">\[
+\ddot y+2\zeta\omega_n\dot y+\omega_n^2y=v
+\]</div>
+<p>で、状態を <span class="arithmatex">\(x_1=y,\ x_2=\dot y\)</span> と置くと、成分の式は</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\dot x_1&amp;=x_2+0v\\
+\dot x_2&amp;=-\omega_n^2x_1-2\zeta\omega_nx_2+1v
+\end{aligned}
+\]</div>
+<p>となる。状態方程式 <span class="arithmatex">\(\dot{\mathbf x}=A\mathbf x+Bv\)</span> の <span class="arithmatex">\(B\)</span> は、入力 <span class="arithmatex">\(v\)</span> の係数を縦に並べた行列なので、<span class="arithmatex">\(B=(0,1)^\top\)</span> である。</p>
+<p>出力は変位 <span class="arithmatex">\(y=x_1\)</span> とするので、</p>
+<div class="arithmatex">\[
+y=1x_1+0x_2+0v
+\]</div>
+<p>となる。出力方程式 <span class="arithmatex">\(y=C\mathbf x+Dv\)</span> の状態の係数から <span class="arithmatex">\(C=(1,0)\)</span>、入力の直接項から <span class="arithmatex">\(D=0\)</span> と決まる。元の微分方程式をラプラス変換すると、独立に</p>
+<div class="arithmatex">\[
+G(s)=\frac{1}{s^2+2\zeta\omega_ns+\omega_n^2}
+\]</div>
+<p>と求まる。分子は1なので相殺はない。<span class="arithmatex">\(\zeta=0.3,\omega_n=2\)</span> の場合を計算する。</p>
+<ul>
+<li><code>ss.ss2tf(A, B, C, D)</code> は状態空間表現から分子・分母の係数配列を返す。</li>
+<li><code>np.roots</code> は多項式の根を求める。ここでは相殺がないので、分母の根が極になる。</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">scipy.signal</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]])</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]])</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">]])</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="n">num</span><span class="p">,</span> <span class="n">den</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">ss2tf</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">D</span><span class="p">)</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="n">poles</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort_complex</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">roots</span><span class="p">(</span><span class="n">den</span><span class="p">))</span>          <span class="c1"># 伝達関数の極</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="n">eigs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort_complex</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigvals</span><span class="p">(</span><span class="n">A</span><span class="p">))</span>    <span class="c1"># A の固有値</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;分母多項式:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">den</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;分子=1:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">num</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">1e-14</span><span class="p">)</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;伝達関数の極:&quot;</span><span class="p">,</span> <span class="n">poles</span><span class="p">)</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;A の固有値  :&quot;</span><span class="p">,</span> <span class="n">eigs</span><span class="p">)</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;差 &lt; 1e-14:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">poles</span> <span class="o">-</span> <span class="n">eigs</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">1e-14</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>分母多項式: [1.  1.2 4. ]
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>伝達関数の極: [-0.6-1.9078784j -0.6+1.9078784j]
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>A の固有値  : [-0.6-1.9078784j -0.6+1.9078784j]
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>最大差 = 0.00e+00
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>分母多項式: [1.  1.2 4. ]
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>分子=1: True
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>伝達関数の極: [-0.6-1.9078784j -0.6+1.9078784j]
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>A の固有値  : [-0.6-1.9078784j -0.6+1.9078784j]
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>差 &lt; 1e-14: True
 </code></pre></div>
-<p>分母は <span class="arithmatex">\(s^2+1.2s+4=s^2+2\zeta\omega_ns+\omega_n^2\)</span> で、極と固有値は完全に一致する（差がちょうど <span class="arithmatex">\(0\)</span>）。<strong>第8回の「極を左半平面に入れる」と、本ページの「固有値の実部を負にする」は、まったく同じ要求である。</strong></p>
+<p>分母は <span class="arithmatex">\(s^2+1.2s+4=s^2+2\zeta\omega_ns+\omega_n^2\)</span> で、数値の極と固有値の差は <span class="arithmatex">\(10^{-14}\)</span> 未満だった。第8回は入出力のBIBO安定、ここでは初期状態からの漸近安定を調べている。極零相殺がない今回の例では、どちらも極・固有値の実部がすべて負という条件で判定できる。渦心がリアプノフ安定でも、虚軸上の極をもつ伝達関数はBIBO安定にはならない。</p>
 <div class="admonition tip">
 <p class="admonition-title">状態空間表現は一意ではない</p>
-<p>状態の取り方を変えれば <span class="arithmatex">\(A\)</span> は変わる。<span class="arithmatex">\(\tilde{\mathbf x}=T\mathbf x\)</span>（<span class="arithmatex">\(T\)</span> は正則）と置くと <span class="arithmatex">\(\tilde A=TAT^{-1}\)</span>、<span class="arithmatex">\(\tilde B=TB\)</span>、<span class="arithmatex">\(\tilde C=CT^{-1}\)</span> となるが、相似変換は固有値を変えないので <span class="arithmatex">\(\tilde A\)</span> の固有値は <span class="arithmatex">\(A\)</span> と同じであり、伝達関数 <span class="arithmatex">\(G(s)\)</span> も変わらない。<strong>同じシステムに無数の状態空間表現があり、そのすべてが同じ極をもつ</strong> ということである（演習2 で数値的に確かめる）。</p>
+<p>状態の取り方を変えれば <span class="arithmatex">\(A\)</span> は変わる。<span class="arithmatex">\(\tilde{\mathbf x}=T\mathbf x\)</span>（<span class="arithmatex">\(T\)</span> は正則）と置くと <span class="arithmatex">\(\tilde A=TAT^{-1}\)</span>、<span class="arithmatex">\(\tilde B=TB\)</span>、<span class="arithmatex">\(\tilde C=CT^{-1}\)</span> となるが、相似変換は固有値を変えないので <span class="arithmatex">\(\tilde A\)</span> の固有値は <span class="arithmatex">\(A\)</span> と同じであり、伝達関数 <span class="arithmatex">\(G(s)\)</span> も変わらない。<strong>同じシステムに無数の状態空間表現があり、そのすべてが同じ極をもつ</strong> ということである。</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">極零相殺があるとき</p>
@@ -3127,11 +3303,11 @@ s\mathbf X=A\mathbf X+BU
 </div>
 <h2 id="_6">まとめ</h2>
 <ul>
-<li>線形系 <span class="arithmatex">\(\dot{\mathbf x}=A\mathbf x\)</span> の解は <span class="arithmatex">\(\mathbf x(t)=e^{At}\mathbf x_0\)</span>。対角化できれば <span class="arithmatex">\(\mathbf x(t)=\sum_i c_ie^{\lambda_it}\mathbf v_i\)</span> と分解され、<strong>固有ベクトルの方向ごとに指数関数で伸縮する</strong>。</li>
-<li><strong>漸近安定 <span class="arithmatex">\(\iff\)</span> すべての固有値の実部が負</strong>。実部が減衰・増大の速さ、虚部が振動の角周波数を与える（数値でも <code>expm</code> と固有値展開が <span class="arithmatex">\(10^{-16}\)</span> で一致）。</li>
+<li>線形系 <span class="arithmatex">\(\dot{\mathbf x}=A\mathbf x\)</span> の解は <span class="arithmatex">\(\mathbf x(t)=e^{At}\mathbf x_0\)</span>。対角化できれば <span class="arithmatex">\(\mathbf x(t)=\sum_i c_ie^{\lambda_it}\mathbf p_i\)</span> と分解され、<strong>固有ベクトルの方向ごとに指数関数で伸縮する</strong>。</li>
+<li><strong>漸近安定 <span class="arithmatex">\(\iff\)</span> すべての固有値の実部が負</strong>。実部が減衰・増大の速さ、虚部が振動の角周波数を与える（数値の差は <span class="arithmatex">\(10^{-14}\)</span> 未満）。</li>
 <li>2 次元系の平衡点は <strong>安定結節点・不安定結節点・鞍点・渦心・焦点</strong> の 5 つに分類され、退化していなければ（<span class="arithmatex">\(\det A\neq0\)</span>、重根でない）<span class="arithmatex">\(\mathrm{tr}\,A\)</span> と <span class="arithmatex">\(\det A\)</span> の 2 つの数だけで型が決まる。漸近安定の条件は <span class="arithmatex">\(\mathrm{tr}\,A&lt;0\)</span> かつ <span class="arithmatex">\(\det A&gt;0\)</span>。</li>
-<li>渦心や重根は <strong>面積ゼロの境界</strong> の上にしかなく、パラメータのわずかな変化で型が変わる。</li>
-<li><span class="arithmatex">\(G(s)=C(sI-A)^{-1}B+D\)</span> の分母は <span class="arithmatex">\(\det(sI-A)\)</span> なので、<strong>極零相殺がなければ伝達関数の極は <span class="arithmatex">\(A\)</span> の固有値そのもの</strong>（数値でも差はちょうど <span class="arithmatex">\(0\)</span>）。第8回の極による判定と本ページの固有値による判定は同じ主張である。</li>
+<li>渦心は <span class="arithmatex">\(\mathrm{tr}A=0\)</span>、重根は <span class="arithmatex">\(\Delta=0\)</span> の境界にある。境界の両側で型は変わるが、重根の境界が安定・不安定の境界とは限らない。</li>
+<li><span class="arithmatex">\(G(s)=C(sI-A)^{-1}B+D\)</span> の未約分の分母を <span class="arithmatex">\(\det(sI-A)\)</span> と取れるので、<strong>極零相殺がなければ伝達関数の極は <span class="arithmatex">\(A\)</span> の固有値そのもの</strong>（数値の差は <span class="arithmatex">\(10^{-14}\)</span> 未満）。極零相殺がない場合、状態の漸近安定と入出力のBIBO安定を同じ実部の条件で判定できる。</li>
 </ul>
 <p>次は、この固有値による判定を <strong>非線形系</strong> へ持ち込む <a href="../linearization/">非線形系の線形化と平衡点解析</a> に進む。</p>
 

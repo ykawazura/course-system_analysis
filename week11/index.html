@@ -2900,37 +2900,37 @@
 
 <h1 id="11">第11回: 線形安定性</h1>
 <blockquote>
-<p>固有値が決める、平衡点のまわりの運命</p>
+<p>固有値と平衡点の安定性</p>
 </blockquote>
 <h2 id="_1">今回の目標</h2>
 <ul>
-<li>状態空間表現 <span class="arithmatex">\(\dot{\mathbf x}=A\mathbf x\)</span> の解が <span class="arithmatex">\(\mathbf x(t)=e^{At}\mathbf x_0\)</span> で書けること、<span class="arithmatex">\(t\to\infty\)</span> での運命が <strong><span class="arithmatex">\(A\)</span> の固有値</strong> だけで決まることを理解する</li>
-<li>2 次元系の平衡点を <strong>結節点・鞍点・渦心・焦点</strong> に分類し、退化していなければ <strong>トレース <span class="arithmatex">\(\mathrm{tr}\,A\)</span> と行列式 <span class="arithmatex">\(\det A\)</span> の 2 つの数だけ</strong> で型を言い当てられるようになる</li>
-<li>伝達関数の極（第8回）と状態行列の固有値が、極零相殺がなければ <strong>同じもの</strong> であることを確かめ、二つの安定性判定を一つに結びつける</li>
-<li><strong>非線形系</strong> をヤコビ行列で線形化し、平衡点のまわりの挙動を予測できるようになる。あわせて <strong>その予測が破れる場合</strong>（<span class="arithmatex">\(\mathrm{Re}\,\lambda=0\)</span>）を知る</li>
+<li>固有値と行列指数関数から線形系の時間発展と漸近安定を理解する</li>
+<li>2次元の相図を分類し、極零相殺がない場合の伝達関数の極と固有値の対応を確かめる</li>
+<li>ヤコビ行列で非線形系を線形化し、平衡点近くで分かることと判定の限界を区別する</li>
 </ul>
 <h2 id="8">第8回からの接続</h2>
-<p>第6〜8回のラプラス変換では、システムを伝達関数 <span class="arithmatex">\(G(s)\)</span> で表し、その <strong>極</strong> の位置で安定性を判定した。極がすべて左半平面にあれば安定、というのがラウス・フルビッツ判別の結論だった。あの議論は入力と出力の関係、すなわち <strong>外から見たシステム</strong> の話である。</p>
-<p>今回は同じ安定性を、第1回で導入した <strong>状態空間表現</strong> の側から見直す。システムの内部状態 <span class="arithmatex">\(\mathbf x\)</span> が従う <span class="arithmatex">\(\dot{\mathbf x}=A\mathbf x\)</span> を直接扱い、行列 <span class="arithmatex">\(A\)</span> の <strong>固有値</strong> で運命を判定する。結論を先に言えば、極零相殺さえなければ <strong>伝達関数の極と <span class="arithmatex">\(A\)</span> の固有値は同じもの</strong> である。同じ現象を二つの言葉で語っているにすぎない（逆に、約分されて伝達関数から消えてしまう固有値があることこそが、状態空間で見る意味の一つになる）。</p>
-<p>状態空間の側から見ることには大きな利点がある。<strong>非線形なシステムを扱える</strong> ことである。伝達関数は線形なシステムにしか定義できないが、状態空間表現 <span class="arithmatex">\(\dot{\mathbf x}=\mathbf f(\mathbf x)\)</span> は非線形でもそのまま書ける。そこで平衡点のまわりを線形近似すれば、固有値による判定がそのまま使える ── これが後半の <strong>線形安定性解析</strong> である。</p>
+<p>第6〜8回では、システムを伝達関数で表し、その極から入出力の <strong>BIBO安定</strong> を判定した。既約な伝達関数の極がすべて左半平面にあれば、BIBO安定である。</p>
+<p>今回は、第1回で導入した状態空間表現を使い、入力を0にした自由応答 <span class="arithmatex">\(\dot{\mathbf x}=A\mathbf x\)</span> を調べる。判定するのは、初期状態のずれが小さく保たれるか、原点へ収束するかという <strong>状態の安定性</strong> である。極零相殺がなければ伝達関数の極と <span class="arithmatex">\(A\)</span> の固有値が一致し、状態の漸近安定とBIBO安定を同じ実部の条件で判定できる。相殺があると、伝達関数から見えない固有値が内部状態に残ることがある。</p>
+<p>状態方程式 <span class="arithmatex">\(\dot{\mathbf x}=\mathbf f(\mathbf x)\)</span> は非線形系にも使える。後半では平衡点のまわりで線形化し、ヤコビ行列の固有値から局所的な安定性を調べる。すべての実部が負なら局所的に漸近安定、正の実部があれば不安定と判定できるが、実部0があって正の実部がない場合は、線形化だけでは一般に判定できない。</p>
 <h2 id="_2">なぜ固有値を見るのか</h2>
-<p><span class="arithmatex">\(\dot{\mathbf x}=A\mathbf x\)</span> の解は <span class="arithmatex">\(\mathbf x(t)=e^{At}\mathbf x_0\)</span> である。<span class="arithmatex">\(A\)</span> が対角化できるなら、この解は固有値 <span class="arithmatex">\(\lambda_i\)</span> と固有ベクトル <span class="arithmatex">\(\mathbf v_i\)</span> を使って</p>
+<p><span class="arithmatex">\(\dot{\mathbf x}=A\mathbf x\)</span> の解は <span class="arithmatex">\(\mathbf x(t)=e^{At}\mathbf x_0\)</span> である。<span class="arithmatex">\(A\)</span> が対角化できるなら、この解は固有値 <span class="arithmatex">\(\lambda_i\)</span> と固有ベクトル <span class="arithmatex">\(\mathbf p_i\)</span> を使って</p>
 <div class="arithmatex">\[
-\mathbf x(t)=\sum_i c_i\,e^{\lambda_i t}\,\mathbf v_i
+\mathbf x(t)=\sum_i c_i\,e^{\lambda_i t}\,\mathbf p_i
 \]</div>
-<p>と分解できる。<span class="arithmatex">\(\mathbf v_i\)</span> の方向には <span class="arithmatex">\(e^{\lambda_i t}\)</span> という単純な指数関数で動く、というわけである。したがって <span class="arithmatex">\(t\to\infty\)</span> での運命は <span class="arithmatex">\(\mathrm{Re}\,\lambda_i\)</span> の符号だけで決まる ── 負なら減衰、正なら発散、虚部があればその分だけ回転が加わる。<strong>行列の固有値という代数的な量が、時間発展という力学的な問いに答えを与える</strong> のがこの回の主題である。</p>
+<p>と分解できる。<span class="arithmatex">\(c_i\)</span> は初期状態 <span class="arithmatex">\(\mathbf x_0=\sum_i c_i\mathbf p_i\)</span> で決まる。各モードの増減は <span class="arithmatex">\(e^{\lambda_i t}\)</span> によって決まり、実部が負なら減衰、正なら増大し、虚部は振動の角周波数を与える。すべての固有値の実部が負なら、どの初期状態からも原点へ収束する。</p>
 <div class="admonition info">
 <p class="admonition-title">今回の題材</p>
-<p>前半は 2 次元の線形系 <span class="arithmatex">\(\dot{\mathbf x}=A\mathbf x\)</span> を 5 つの型（安定結節点・不安定結節点・鞍点・渦心・安定焦点）について相図で見比べ、<span class="arithmatex">\(\mathrm{tr}\,A\)</span> と <span class="arithmatex">\(\det A\)</span> の 2 つの数で分類できることを確かめる。さらに減衰振動子 <span class="arithmatex">\(A=\begin{pmatrix}0&amp;1\\-\omega_n^2&amp;-2\zeta\omega_n\end{pmatrix}\)</span> について、伝達関数の極と <span class="arithmatex">\(A\)</span> の固有値が <strong>完全に一致する</strong>（差 <span class="arithmatex">\(0\)</span>）ことを数値で示す。後半は <strong>減衰振り子</strong> <span class="arithmatex">\(\ddot\theta+b\dot\theta+\sin\theta=0\)</span> を題材に、平衡点 <span class="arithmatex">\((0,0)\)</span> が安定焦点・<span class="arithmatex">\((\pi,0)\)</span> が鞍点であることをヤコビ行列から導き、線形化の予測が振幅 <span class="arithmatex">\(\theta_0=0.05\)</span> では誤差 <span class="arithmatex">\(0.02\)</span>%、<span class="arithmatex">\(\theta_0=2.5\)</span> では <span class="arithmatex">\(73.5\)</span>% と崩れていく様子を数値で追う。</p>
+<p>前半は2次元線形系の5例を、相図と同じ初期状態からの時間波形で見比べる。トレース・行列式・判別式から型を分類し、安定と漸近安定を区別する。減衰振動子では、減衰比 <span class="arithmatex">\(\zeta=0.3\)</span>、固有角周波数 <span class="arithmatex">\(\omega_n=2\)</span>、初期状態 <span class="arithmatex">\((1,0)\)</span> を使い、行列指数関数と固有値展開を比較する。入力を加えた同じ振動子では極零相殺がなく、伝達関数の極と <span class="arithmatex">\(A\)</span> の固有値の差が <span class="arithmatex">\(10^{-14}\)</span> 未満であることを数値で確かめる。</p>
+<p>後半は減衰振り子 <span class="arithmatex">\(\ddot\theta+0.3\dot\theta+\sin\theta=0\)</span> を扱い、下向きが安定焦点、上向きが鞍点となることを導く。初期角速度を0とし、時刻0〜25の非線形解と線形化解の最大差を初期振幅で割る。初期角 <span class="arithmatex">\(\theta_0=0.05\)</span> ではこの誤差が <span class="arithmatex">\(0.02\)</span> %、<span class="arithmatex">\(\theta_0=2.5\)</span> では <span class="arithmatex">\(73.52\)</span> %となる。実部0の固有値を持つ例では、線形化が同じでも非線形項によって異なる動きになることを確かめる。</p>
 </div>
 <h2 id="_3">このページの構成</h2>
 <ul>
-<li><a href="linear-systems/">線形系の固有値と平衡点の分類</a> — 状態空間と平衡点、<span class="arithmatex">\(e^{At}\)</span> と固有値、2 次元系の 5 つの型、トレース–行列式平面、伝達関数の極 ＝ <span class="arithmatex">\(A\)</span> の固有値</li>
-<li><a href="linearization/">非線形系の線形化と平衡点解析</a> — 非線形系の平衡点、ヤコビ行列、Hartman–Grobman の定理とその限界、減衰振り子、捕食者–被食者系</li>
+<li><a href="linear-systems/">線形系の固有値と平衡点の分類</a> — 状態空間と平衡点、<span class="arithmatex">\(e^{At}\)</span> と固有値、2 次元系の 5 つの型、トレース–行列式平面、伝達関数との接続と極零相殺</li>
+<li><a href="linearization/">非線形系の線形化と平衡点解析</a> — 非線形系の平衡点、ヤコビ行列、Hartman–Grobman の定理とその限界、減衰振り子、線形化だけでは判定できない例</li>
 </ul>
 <h2 id="_4">演習</h2>
 <ul>
-<li><a href="exercises/">演習問題</a> — 2 次元系の分類、伝達関数の極と固有値の一致、非線形系（ファン・デル・ポール振動子）の線形化と数値検証</li>
+<li><a href="exercises/">演習問題</a> — 2次元系の分類と時間発展</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">前提</p>

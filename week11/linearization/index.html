@@ -3044,7 +3044,7 @@ J(\mathbf x)=\frac{\partial\mathbf f}{\partial\mathbf x}
 <p>であり、ずれが小さいときに2次以上の項を省いたものが上の線形化である。</p>
 <div class="admonition note">
 <p class="admonition-title">1 次元の場合と同じ発想</p>
-<p>スカラーの <span class="arithmatex">\(\dot x=f(x)\)</span> なら <span class="arithmatex">\(J\)</span> は数 <span class="arithmatex">\(f'(x^{*})\)</span> にすぎず、<span class="arithmatex">\(f'(x^{*})&lt;0\)</span> なら安定、<span class="arithmatex">\(&gt;0\)</span> なら不安定である。<span class="arithmatex">\(x^{*}\)</span> より右で <span class="arithmatex">\(f&lt;0\)</span>（左向きに押す）、左で <span class="arithmatex">\(f&gt;0\)</span>（右向きに押す）なら戻ってくる ── ヤコビ行列は、この「押し戻す向き」を多次元に一般化したものである。</p>
+<p>スカラーの <span class="arithmatex">\(\dot x=f(x)\)</span> なら <span class="arithmatex">\(J\)</span> は数 <span class="arithmatex">\(f'(x^{*})\)</span> にすぎず、<span class="arithmatex">\(f'(x^{*})&lt;0\)</span> なら局所的に漸近安定、<span class="arithmatex">\(&gt;0\)</span> なら不安定である。<span class="arithmatex">\(x^{*}\)</span> より右で <span class="arithmatex">\(f&lt;0\)</span>（左向きに押す）、左で <span class="arithmatex">\(f&gt;0\)</span>（右向きに押す）なら戻ってくる ── ヤコビ行列は、この「押し戻す向き」を多次元に一般化したものである。</p>
 </div>
 <ul>
 <li><code>sp.Matrix</code> は成分を記号で表した行列を作る。</li>
@@ -3106,7 +3106,7 @@ J(\pi,0)=\begin{pmatrix}0&amp;1\\1&amp;-b\end{pmatrix}
 <br />
 <figcaption>原点付近では $\sin\theta$ と接線 $\theta$ が近いが、大きな角度ではずれる。</figcaption>
 </figure>
-<p>線形化は <span class="arithmatex">\(O(\lVert\delta\mathbf x\rVert^2)\)</span> を捨てた近似なので、平衡点から離れるほど当たらなくなる。どのくらいで崩れるかを数値で見る。線形化した振り子 <span class="arithmatex">\(\ddot\theta+b\dot\theta+\theta=0\)</span>（<span class="arithmatex">\(\sin\theta\approx\theta\)</span>）について、<span class="arithmatex">\(0&lt;b&lt;2\)</span> の場合の解は、初速 <span class="arithmatex">\(0\)</span> ・初期角 <span class="arithmatex">\(\theta_0\)</span> に対して</p>
+<p>線形化は平衡点の近くで <span class="arithmatex">\(O(\lVert\delta\mathbf x\rVert^2)\)</span> の項を捨てた近似であり、離れた初期状態からの波形の一致までは保証しない。振り子の初期角を変え、線形化解と非線形解のずれを数値で調べる。線形化した振り子 <span class="arithmatex">\(\ddot\theta+b\dot\theta+\theta=0\)</span>（<span class="arithmatex">\(\sin\theta\approx\theta\)</span>）について、<span class="arithmatex">\(0&lt;b&lt;2\)</span> の場合の解は、初速 <span class="arithmatex">\(0\)</span> ・初期角 <span class="arithmatex">\(\theta_0\)</span> に対して</p>
 <div class="arithmatex">\[
 \theta_{\text{lin}}(t)=\theta_0\,e^{-bt/2}
 \left(\cos\omega_dt+\frac{b}{2\omega_d}\sin\omega_dt\right),
@@ -3314,11 +3314,11 @@ r(t)=\frac{1}{\sqrt{r_0^{-2}-2at}}
 <figure>
   <img alt="Hartman–Grobman の定理の限界" src="../img/hartman_grobman.png" width="900" />
 <br />
-<figcaption>3 つとも平衡点での線形化は $\lambda=\pm i$ の渦心で同一だが、結末は違う。3 枚とも横軸・縦軸は平衡点からのずれで、左は平衡点 $(2,2)$ を原点に移した偏差座標 $(x-2,\,y-2)$、中央・右はもともと平衡点が原点なのでそのままである。左：捕食者–被食者系は 3 つの初期値のいずれからも閉軌道を描き続ける（30 単位時間、真の渦心）。中央：3 次項 $a=-0.1$ を加えると内側へ巻き込む安定焦点になる。右：$a=+0.1$ では外へ広がる不安定焦点になる。中央・右の初期半径はそれぞれ0.93・0.35で、本文の共通初期値0.5とは異なる。中抜きの丸が出発点、矢印が 35 単位時間後（約 5.6 周）の到達点である。$\mathrm{Re}\,\lambda=0$ のとき、線形化は結末について何も語らない。</figcaption>
+<figcaption>3 つとも平衡点での線形化は $\lambda=\pm i$ の渦心で同一だが、結末は違う。3 枚とも横軸・縦軸は平衡点からのずれで、左は平衡点 $(2,2)$ を原点に移した偏差座標 $(x-2,\,y-2)$、中央・右はもともと平衡点が原点なのでそのままである。左：捕食者–被食者系は 3 つの初期値のいずれからも閉軌道を描き続ける（30 単位時間、真の渦心）。中央：3 次項 $a=-0.1$ を加えると内側へ巻き込む安定焦点になる。右：$a=+0.1$ では外へ広がる不安定焦点になる。中央・右の初期半径はそれぞれ0.93・0.35で、本文の共通初期値0.5とは異なる。中抜きの丸が出発点、矢印が 35 単位時間後（約 5.6 周）の到達点である。この3例はいずれも固有値が $\pm i$ なので、線形化だけでは安定性の違いを判定できない。</figcaption>
 </figure>
 <div class="admonition warning">
-<p class="admonition-title"><span class="arithmatex">\(\mathrm{Re}\,\lambda=0\)</span> が出たら止まる</p>
-<p>数値計算では固有値の実部がちょうど <span class="arithmatex">\(0\)</span> になることは稀で、<span class="arithmatex">\(10^{-8}\)</span> 程度の値が出る。これを機械的に「実部が負だから安定」と読んではいけない。<span class="arithmatex">\(\mathrm{Re}\,\lambda\)</span> が <span class="arithmatex">\(0\)</span> からどれだけ離れているかは、<strong>数値誤差とモデルパラメータの不確かさの幅</strong> と比べて判断する必要がある。真の実部が <span class="arithmatex">\(-10^{-8}\)</span> だと確信できるならその平衡点は双曲型で、線形化による判定はそのまま正しい。しかし誤差の幅が <span class="arithmatex">\(10^{-8}\)</span> より大きいなら符号すら決まっておらず、<strong>線形化では判定できない</strong> と結論するのが正しい。実際にどちらへ転ぶかは高次の項（中心多様体の理論や標準形の理論が扱う）か、数値積分で確かめるしかない。</p>
+<p class="admonition-title">固有値の実部が0に近いとき</p>
+<p>理論上の実部が0でも、丸め誤差によって小さな正負の値が出ることがある。例えば <span class="arithmatex">\(-10^{-8}\)</span> という数値だけを見て安定と判定する前に、計算誤差やモデルパラメータの不確かさと比べる必要がある。すべての固有値の真の実部が負と確認できれば、局所的に漸近安定である。符号が確定しない場合は、解析式や計算精度、パラメータの範囲を調べ直す。これは数値による符号判定の問題であり、真の実部が0の場合に線形化だけでは一般に判定できないという理論上の限界とは区別する。</p>
 <p>ちなみに <span class="arithmatex">\(\mathrm{Re}\,\lambda=0\)</span> が起こるのは偶然ではない。パラメータを連続的に動かすと固有値も動き、<strong>安定性が切り替わるときに固有値の実部が0になることがある</strong>。この瞬間に系の定性的な振る舞いが変わることを <strong>分岐（bifurcation）</strong> といい、リミットサイクルの発生（ホップ分岐）などがここで起こる。境界は「めったに起きない例外」ではなく、<strong>現象が切り替わる最も面白い場所</strong> である。</p>
 </div>
 <h2 id="_7">まとめ</h2>
@@ -3327,7 +3327,7 @@ r(t)=\frac{1}{\sqrt{r_0^{-2}-2at}}
 <li>平衡点のまわりで <strong>ヤコビ行列</strong> <span class="arithmatex">\(J=\partial\mathbf f/\partial\mathbf x\)</span> による線形化 <span class="arithmatex">\(\frac{d}{dt}\delta\mathbf x\approx J(\mathbf x^{*})\delta\mathbf x\)</span> を作り、上の条件に従って局所的な安定性を判定する。減衰振り子では <span class="arithmatex">\((0,0)\)</span> が安定焦点（<span class="arithmatex">\(\lambda=-0.15\pm0.9887i\)</span>）、<span class="arithmatex">\((\pi,0)\)</span> が鞍点（<span class="arithmatex">\(\lambda=+0.8612,\,-1.1612\)</span>）と判定される。</li>
 <li>線形化は <strong>局所的な</strong> 近似である。振り子では <span class="arithmatex">\(\theta_0=0.2\)</span> で誤差 <span class="arithmatex">\(0.37\)</span>%、<span class="arithmatex">\(\theta_0=2.5\)</span> では <span class="arithmatex">\(73.5\)</span>% と崩れ、最初の谷の時刻も約 <span class="arithmatex">\(41\)</span>% 遅れる。吸引域の広さや分離線の位置は線形化からは分からない。</li>
 <li><strong>Hartman–Grobman の定理</strong>：固有値がすべて <span class="arithmatex">\(\mathrm{Re}\,\lambda\neq0\)</span>（双曲型）なら、平衡点近傍の相図は線形化のそれと定性的に一致する。</li>
-<li><strong><span class="arithmatex">\(\mathrm{Re}\,\lambda=0\)</span> では定理が使えない</strong>。線形化が同じ <span class="arithmatex">\(\lambda=\pm i\)</span> でも、捕食者–被食者系は閉軌道、<span class="arithmatex">\(a=\mp0.1\)</span> の 3 次項を加えた系は安定焦点／不安定焦点と、結末は分かれる。この境界こそが分岐の起こる場所である。</li>
+<li><strong>実部0の固有値があるとHartman–Grobmanの定理は使えない</strong>。正の実部の固有値もあれば不安定と判定できる。正の実部がない場合は線形化だけでは一般に判定できず、上の <span class="arithmatex">\(\lambda=\pm i\)</span> の例のように非線形項を調べる必要がある。</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">本講義との接続</p>

@@ -2119,6 +2119,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="行列指数関数による解と固有値">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        初期状態の分解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一つの固有ベクトルの時間変化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        各成分の重ね合わせ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2133,7 +2172,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         トレース–行列式平面
@@ -2144,18 +2183,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        状態空間表現と伝達関数の極
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
         まとめ
@@ -2857,6 +2885,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="行列指数関数による解と固有値">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        初期状態の分解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一つの固有ベクトルの時間変化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        各成分の重ね合わせ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2871,7 +2938,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         トレース–行列式平面
@@ -2882,18 +2949,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        状態空間表現と伝達関数の極
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
         まとめ
@@ -2934,7 +2990,7 @@
 <p>を扱う。<span class="arithmatex">\(\dot{\mathbf x}=\mathbf 0\)</span> となる点を <strong>平衡点（equilibrium point）</strong> と呼ぶ。線形系では <span class="arithmatex">\(A\mathbf x^{*}=\mathbf 0\)</span> なので、<span class="arithmatex">\(\det A\neq0\)</span> なら平衡点は <strong>原点だけ</strong> である。問題は「原点の近くから出発した状態が、そこへ戻るのか、離れていくのか」である。</p>
 <ul>
 <li><strong>安定（リアプノフ安定）</strong>：初期値を十分小さくとれば、その後もずっと小さいまま（ただし <span class="arithmatex">\(\mathbf 0\)</span> に収束するとは限らない）</li>
-<li><strong>漸近安定（asymptotically stable）</strong>：小さなずれが小さく保たれ、最終的に原点へ収束する。線形系ではどの初期値からも <span class="arithmatex">\(\mathbf x(t)\to\mathbf 0\)</span></li>
+<li><strong>漸近安定（asymptotically stable）</strong>：原点の十分近くのすべての初期状態から出発した解が、近くにとどまりながら原点へ収束する。線形系ではどの初期値からも <span class="arithmatex">\(\mathbf x(t)\to\mathbf 0\)</span></li>
 <li><strong>不安定（unstable）</strong>：いくら初期値を小さくしても離れていく初期値がある</li>
 </ul>
 <h2 id="_3">行列指数関数による解と固有値</h2>
@@ -2948,15 +3004,50 @@ e^{At}\equiv\sum_{k=0}^{\infty}\frac{(At)^k}{k!}\ }
 e^{At}=P\,e^{\Lambda t}\,P^{-1}
 =P\,\mathrm{diag}\!\left(e^{\lambda_1t},\dots,e^{\lambda_nt}\right)P^{-1}
 \]</div>
-<p>となる。初期値を固有ベクトルで展開して <span class="arithmatex">\(\mathbf x_0=\sum_i c_i\mathbf p_i\)</span> とすれば、係数 <span class="arithmatex">\(c_i\)</span> は初期状態の分解で決まり、</p>
+<p>となる。ここから、解が固有値ごとの指数関数の和になることを順に示す。</p>
+<h3 id="_4">初期状態の分解</h3>
+<p>対角化可能なら、<span class="arithmatex">\(P\)</span> の列である固有ベクトル <span class="arithmatex">\(\mathbf p_i\)</span> が基底になる。初期状態をこの基底で表すと、</p>
 <div class="arithmatex">\[
-\mathbf x(t)=\sum_{i}c_i\,e^{\lambda_i t}\,\mathbf p_i
+\mathbf x_0=\sum_i c_i\mathbf p_i,\qquad \mathbf c=P^{-1}\mathbf x_0
 \]</div>
-<p>である。<strong>固有ベクトルの方向ごとに、単純な指数関数で伸び縮みする</strong> ── これが解の正体である。したがって</p>
+<p>である。<span class="arithmatex">\(\mathbf c=(c_1,\dots,c_n)^\top\)</span> は各固有ベクトルに掛ける係数を並べたベクトルで、初期状態から決まり、時間によらない。</p>
+<h3 id="_5">一つの固有ベクトルの時間変化</h3>
+<p><span class="arithmatex">\(A\mathbf p_i=\lambda_i\mathbf p_i\)</span> を繰り返すと、<span class="arithmatex">\(k=0,1,2,\dots\)</span> に対して</p>
+<div class="arithmatex">\[
+A^k\mathbf p_i=\lambda_i^k\mathbf p_i
+\]</div>
+<p>となる。行列指数関数の級数へ代入すれば、</p>
+<div class="arithmatex">\[
+e^{At}\mathbf p_i=\sum_{k=0}^{\infty}\frac{t^k}{k!}A^k\mathbf p_i
+\]</div>
+<p>を得る。各項の <span class="arithmatex">\(A^k\mathbf p_i\)</span> を置き換えると、</p>
+<div class="arithmatex">\[
+e^{At}\mathbf p_i=\left(\sum_{k=0}^{\infty}\frac{(\lambda_i t)^k}{k!}\right)\mathbf p_i
+=e^{\lambda_i t}\mathbf p_i
+\]</div>
+<p>である。固有ベクトルに作用させると、行列の指数関数がスカラーの指数関数になる。</p>
+<h3 id="_6">各成分の重ね合わせ</h3>
+<p><span class="arithmatex">\(\mathbf x(t)=e^{At}\mathbf x_0\)</span> に初期状態の分解を代入する。</p>
+<div class="arithmatex">\[
+\mathbf x(t)=e^{At}\left(\sum_i c_i\mathbf p_i\right)
+\]</div>
+<p>行列とベクトルの積の線形性から、和の各項に作用させる。</p>
+<div class="arithmatex">\[
+\mathbf x(t)=\sum_i c_i\left(e^{At}\mathbf p_i\right)
+\]</div>
+<p>前に求めた一つの固有ベクトルの時間変化を使うと、</p>
+<div class="arithmatex">\[
+\mathbf x(t)=\sum_i c_i e^{\lambda_i t}\mathbf p_i
+\]</div>
+<p>である。各固有ベクトルの成分は <span class="arithmatex">\(e^{\lambda_i t}\)</span> に従って変化する。対角化できない場合も含めた一般の線形系では、原点の漸近安定について</p>
 <div class="arithmatex">\[
 \text{漸近安定}\iff \mathrm{Re}\,\lambda_i&lt;0\ \ (\forall i)
 \]</div>
-<p>が成り立つ。正の実部を持つ固有値が一つでもあれば、原点は不安定である。固有値が複素数 <span class="arithmatex">\(\lambda=\sigma\pm i\omega\)</span> のときは、<span class="arithmatex">\(e^{\sigma t}(\cos\omega t\pm i\sin\omega t)\)</span> となり、<strong>実部 <span class="arithmatex">\(\sigma\)</span> が減衰・増大を、虚部 <span class="arithmatex">\(\omega\)</span> が振動を</strong> 担う。第8回の s 平面での議論とまったく同じ図式である。</p>
+<p>が成り立つ。正の実部を持つ固有値が一つでもあれば、原点は不安定である。固有値が複素数 <span class="arithmatex">\(\lambda=\sigma+i\omega\)</span> のときは、</p>
+<div class="arithmatex">\[
+e^{\lambda t}=e^{\sigma t}(\cos\omega t+i\sin\omega t)
+\]</div>
+<p>となる。実部 <span class="arithmatex">\(\sigma\)</span> は減衰・増大の速さ、虚部 <span class="arithmatex">\(\omega\)</span> は振動の角周波数を表す。第8回の s 平面での議論とまったく同じ図式である。</p>
 <p>入力のない減衰振動子 <span class="arithmatex">\(\ddot y+2\zeta\omega_n\dot y+\omega_n^2y=0\)</span> を状態空間で書くと <span class="arithmatex">\(\mathbf x=(y,\dot y)^{\top}\)</span>、</p>
 <div class="arithmatex">\[
 A=\begin{pmatrix}0&amp;1\\-\omega_n^2&amp;-2\zeta\omega_n\end{pmatrix}
@@ -2980,11 +3071,12 @@ A=\begin{pmatrix}0&amp;1\\-\omega_n^2&amp;-2\zeta\omega_n\end{pmatrix}
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>A の固有値: -0.6000+1.9079j, -0.6000-1.9079j
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">for</span> <span class="n">t0</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">):</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">num</span> <span class="o">=</span> <span class="n">sla</span><span class="o">.</span><span class="n">expm</span><span class="p">(</span><span class="n">A</span><span class="o">*</span><span class="n">t0</span><span class="p">)</span> <span class="o">@</span> <span class="n">x0</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">ana</span> <span class="o">=</span> <span class="p">(</span><span class="n">P</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">w</span><span class="o">*</span><span class="n">t0</span><span class="p">))</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">P</span><span class="p">)</span> <span class="o">@</span> <span class="n">x0</span><span class="p">)</span><span class="o">.</span><span class="n">real</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">error</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">num</span><span class="o">-</span><span class="n">ana</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;t=</span><span class="si">{</span><span class="n">t0</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">: expm=</span><span class="si">{</span><span class="n">num</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;固有値展開との差 &lt; 1e-14:&quot;</span><span class="p">,</span> <span class="n">error</span> <span class="o">&lt;</span> <span class="mf">1e-14</span><span class="p">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">num</span> <span class="o">=</span> <span class="n">sla</span><span class="o">.</span><span class="n">expm</span><span class="p">(</span><span class="n">A</span><span class="o">*</span><span class="n">t0</span><span class="p">)</span> <span class="o">@</span> <span class="n">x0</span>  <span class="c1"># x(t0)=exp(A*t0)x0</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">E</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">w</span><span class="o">*</span><span class="n">t0</span><span class="p">))</span>  <span class="c1"># E=exp(Lambda*t0)</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">ana</span> <span class="o">=</span> <span class="p">(</span><span class="n">P</span> <span class="o">@</span> <span class="n">E</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">P</span><span class="p">)</span> <span class="o">@</span> <span class="n">x0</span><span class="p">)</span><span class="o">.</span><span class="n">real</span>  <span class="c1"># x(t0)=P E P^-1 x0</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">error</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">num</span><span class="o">-</span><span class="n">ana</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;t=</span><span class="si">{</span><span class="n">t0</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">: expm=</span><span class="si">{</span><span class="n">num</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;固有値展開との差 &lt; 1e-14:&quot;</span><span class="p">,</span> <span class="n">error</span> <span class="o">&lt;</span> <span class="mf">1e-14</span><span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>t=0.5: expm=+0.618583
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>固有値展開との差 &lt; 1e-14: True
@@ -2993,7 +3085,7 @@ A=\begin{pmatrix}0&amp;1\\-\omega_n^2&amp;-2\zeta\omega_n\end{pmatrix}
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>t=2.0: expm=-0.294431
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>固有値展開との差 &lt; 1e-14: True
 </code></pre></div>
-<p>両者は機械精度で一致する。固有値は <span class="arithmatex">\(\lambda=-0.6\pm1.9079i\)</span> で、実部の符号を反転した減衰率 <span class="arithmatex">\(\zeta\omega_n=0.6\)</span> が減衰の速さ、虚部 <span class="arithmatex">\(1.9079=\omega_n\sqrt{1-\zeta^2}\)</span> が減衰振動の角周波数にあたる。第7回で 2 次系の過渡応答として求めた量が、そのまま固有値の実部・虚部として現れている。</p>
+<p>両者は機械精度で一致する。固有値は <span class="arithmatex">\(\lambda=-0.6\pm1.9079i\)</span> で、実部の符号を反転した減衰率 <span class="arithmatex">\(\zeta\omega_n=0.6\)</span> が減衰の速さ、虚部の大きさ <span class="arithmatex">\(\omega_n\sqrt{1-\zeta^2}\approx1.9079\)</span> が減衰振動の角周波数にあたる。第7回で 2 次系の過渡応答として求めた量が、そのまま固有値の実部・虚部として現れている。</p>
 <p>実際の時間波形と相図も描く。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">tt_linear</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1001</span><span class="p">)</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">state_linear</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">sla</span><span class="o">.</span><span class="n">expm</span><span class="p">(</span><span class="n">A</span><span class="o">*</span><span class="n">t0</span><span class="p">)</span> <span class="o">@</span> <span class="n">x0</span> <span class="k">for</span> <span class="n">t0</span> <span class="ow">in</span> <span class="n">tt_linear</span><span class="p">])</span>
@@ -3015,7 +3107,13 @@ A=\begin{pmatrix}0&amp;1\\-\omega_n^2&amp;-2\zeta\omega_n\end{pmatrix}
 </figure>
 <div class="admonition note">
 <p class="admonition-title">対角化できない場合と虚軸上の固有値</p>
-<p>対角化できない場合には <span class="arithmatex">\(t^k e^{\lambda t}\)</span> のような項も現れるが、すべての固有値の実部が負なら0へ収束する。実部0の固有値がある場合は、その実部の符号だけでは安定性を決められない。</p>
+<p>対角化できない場合には <span class="arithmatex">\(t^k e^{\lambda t}\)</span> のような項も現れるが、すべての固有値の実部が負なら0へ収束する。</p>
+<p>実部0の固有値があると、原点は漸近安定ではない。ただし、安定か不安定かは別に調べる必要がある。正の実部を持つ固有値もあれば不安定である。すべての実部が0以下で、0を含む場合には、安定と不安定のどちらもあり得る。</p>
+<p>例えば <span class="arithmatex">\(A=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}\)</span> は固有値が <span class="arithmatex">\(\pm i\)</span> で、解は振幅一定の回転となり、原点は安定である。一方、<span class="arithmatex">\(A=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\)</span> では固有値は二つとも0だが、<span class="arithmatex">\(\dot x_2=0\)</span>、<span class="arithmatex">\(\dot x_1=x_2\)</span> から</p>
+<div class="arithmatex">\[
+x_2(t)=x_2(0),\qquad x_1(t)=x_1(0)+t x_2(0)
+\]</div>
+<p>となる。初期状態をどれだけ小さくしても、<span class="arithmatex">\(x_2(0)\ne0\)</span> なら <span class="arithmatex">\(x_1(t)\)</span> が増大するため、原点は不安定である。実部0という情報だけでは、この違いを区別できない。</p>
 </div>
 <h2 id="2-5">2 次元系の 5 つの型</h2>
 <p>状態 <span class="arithmatex">\((x_1,x_2)\)</span> を点として表す平面を <strong>相平面</strong> と呼ぶ。横軸を <span class="arithmatex">\(x_1\)</span>、縦軸を <span class="arithmatex">\(x_2\)</span> とし、状態の時間変化を軌道として描く。軌道上の矢印は時間が進む向きを表す。分類に使う <strong>トレース</strong> <span class="arithmatex">\(\mathrm{tr}\,A\)</span> は対角成分の和、<strong>行列式</strong> <span class="arithmatex">\(\det A\)</span> は <span class="arithmatex">\(2\times2\)</span> 行列では <span class="arithmatex">\(a_{11}a_{22}-a_{12}a_{21}\)</span> である。<strong>判別式</strong> を <span class="arithmatex">\(\Delta=(\mathrm{tr}\,A)^2-4\det A\)</span> とする。</p>
@@ -3067,6 +3165,7 @@ A=\begin{pmatrix}0&amp;1\\-\omega_n^2&amp;-2\zeta\omega_n\end{pmatrix}
 <li><code>np.meshgrid</code> は2つの座標の列から平面上の格子を作る。</li>
 <li><code>ax.streamplot</code> は、格子上で指定した速度の向きに沿って流線を描く。</li>
 </ul>
+<p><code>Ug, Vg</code> は、各格子点 <span class="arithmatex">\((Xg,Yg)\)</span> での速度 <span class="arithmatex">\((\dot x_1,\dot x_2)\)</span> を保存した配列である。この2行では速度場を計算している。<code>streamplot</code> が複数の開始点から、現在位置の速度を配列から補間し、速度の向きへ少し進む処理を繰り返して流線を描く。行列が時間によらないので、位置が変わっても速度の配列を作り直す必要はない。重ねる軌道は別に <code>expm</code> で求めた初期状態 <span class="arithmatex">\((1,0)\)</span> からの解であり、右の時間波形と対応する。</p>
 <p>次のコードは、安定結節点の相図と、初期状態 <span class="arithmatex">\((1,0)\)</span> からの時間波形を描く。相図の曲線と時間波形は同じ解 <span class="arithmatex">\(\mathbf x(t)=e^{At}\mathbf x_0\)</span> を表す。他の型も行列と時間範囲を入れ替えて同じように描ける。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">Xg</span><span class="p">,</span> <span class="n">Yg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">g</span><span class="p">)</span>
@@ -3166,6 +3265,15 @@ A=\begin{pmatrix}0&amp;1\\-\omega_n^2&amp;-2\zeta\omega_n\end{pmatrix}
 <br />
 <figcaption>鞍点の例。青の解は原点から離れるが、安定方向の初期状態 $(1,-1)^\top/\sqrt2$ からの緑の解は原点へ近づく。右の小窓は緑の解の時間波形である。</figcaption>
 </figure>
+<div class="admonition note">
+<p class="admonition-title">鞍点へ近づく軌道と不安定性</p>
+<p>この行列では、<span class="arithmatex">\((1,-1)^\top\)</span> 方向の固有値が <span class="arithmatex">\(-1\)</span>、<span class="arithmatex">\((1,1)^\top\)</span> 方向の固有値が <span class="arithmatex">\(3\)</span> である。初期状態を <span class="arithmatex">\(\mathbf x_0=\alpha(1,-1)^\top+\beta(1,1)^\top\)</span> と分けると、</p>
+<div class="arithmatex">\[
+\mathbf x(t)=\alpha e^{-t}\begin{pmatrix}1\\-1\end{pmatrix}
++\beta e^{3t}\begin{pmatrix}1\\1\end{pmatrix}
+\]</div>
+<p>となる。<span class="arithmatex">\(\beta=0\)</span> の直線上から出発すれば原点へ収束する。しかし、どれほど小さくても <span class="arithmatex">\(\beta\ne0\)</span> なら増大する成分がある。安定性は十分近くのすべての初期状態について調べるので、収束する軌道があっても、原点は不安定である。</p>
+</div>
 <figure>
   <img alt="渦心の相図と時間波形" src="../img/phase_time_center.png" width="1000" />
 <br />
@@ -3181,7 +3289,7 @@ A=\begin{pmatrix}0&amp;1\\-\omega_n^2&amp;-2\zeta\omega_n\end{pmatrix}
 <p class="admonition-title">固有値の表示を揃える</p>
 <p>NumPy の版によっては、<code>np.linalg.eigvals</code> が実の固有値も <code>-2.00+0.00j</code> のような虚部 <span class="arithmatex">\(0\)</span> の複素数で返す。上のコードの <code>np.real_if_close</code> は、虚部がすべて丸め誤差程度なら実数の配列に直す関数で、どの版でも同じ表示になるように使った。渦心・安定焦点の固有値は複素数のまま残る。</p>
 </div>
-<h2 id="_4">トレース–行列式平面</h2>
+<h2 id="_7">トレース–行列式平面</h2>
 <p><span class="arithmatex">\(2\times2\)</span> 行列の特性方程式とその解は</p>
 <div class="arithmatex">\[
 \lambda^2-(\mathrm{tr}\,A)\,\lambda+\det A=0,
@@ -3223,91 +3331,12 @@ a_1=-\mathrm{tr}\,A,\quad a_2=\det A
 <p class="admonition-title">分類の境界</p>
 <p><span class="arithmatex">\(\det A=0\)</span>、<span class="arithmatex">\(\Delta=0\)</span> の場合は、この表の条件だけでは型を決められない。重根の境界がすべて安定・不安定の境界というわけではない。また実部が0の固有値があるときの非線形系の判定は、後のページで扱う。</p>
 </div>
-<h2 id="_5">状態空間表現と伝達関数の極</h2>
-<p>第7回と同じく、伝達関数 <span class="arithmatex">\(G(s)\)</span> は零状態でのインパルス応答のラプラス変換で定義する。入力 <span class="arithmatex">\(v\)</span> によらないシステムの性質である。初期状態を0とし、状態空間表現をラプラス変換する。<span class="arithmatex">\(V(s)\)</span> は入力 <span class="arithmatex">\(v(t)\)</span> の変換、<span class="arithmatex">\(\mathbf X(s)\)</span> は状態の変換である。</p>
-<div class="arithmatex">\[
-\dot{\mathbf x}=A\mathbf x+Bv\quad\Longrightarrow\quad s\mathbf X=A\mathbf X+BV
-\]</div>
-<div class="arithmatex">\[
-\mathbf X=(sI-A)^{-1}BV
-\]</div>
-<p>出力の式 <span class="arithmatex">\(Y=C\mathbf X+DV\)</span> へ代入すると、</p>
-<div class="arithmatex">\[
-Y(s)=G(s)V(s),\qquad G(s)=C(sI-A)^{-1}B+D
-\]</div>
-<p>となる。インパルス入力では <span class="arithmatex">\(V(s)=1\)</span> なので、この <span class="arithmatex">\(G\)</span> が定義のインパルス応答の変換と一致する。<span class="arithmatex">\(\det(sI-A)\)</span> は <span class="arithmatex">\(A\)</span> の特性多項式であり、特性方程式</p>
-<div class="arithmatex">\[
-\det(sI-A)=0
-\]</div>
-<p>の根が <span class="arithmatex">\(A\)</span> の固有値である。未約分の分母には <span class="arithmatex">\(\det(sI-A)\)</span> を取れるが、その根のうち分子と相殺されずに残るものが伝達関数の極である。<strong>極零相殺がない場合に、伝達関数の極と <span class="arithmatex">\(A\)</span> の固有値が一致する。</strong></p>
-<p><strong>極零相殺</strong>とは、伝達関数の分子と分母にある共通因子を約分することである。例えば、</p>
-<div class="arithmatex">\[
-G(s)=\frac{s+1}{(s+1)(s+2)}=\frac{1}{s+2}
-\]</div>
-<p>では、共通因子 <span class="arithmatex">\(s+1\)</span> が約分される。約分後の極は <span class="arithmatex">\(s=-2\)</span> だけで、<span class="arithmatex">\(s=-1\)</span> は伝達関数の極として現れない。未約分の分母が <span class="arithmatex">\(\det(sI-A)\)</span> であれば、約分された根も <span class="arithmatex">\(A\)</span> の固有値としては残る。このため、伝達関数の極と状態行列の固有値の一致には、相殺がないという条件が必要になる。</p>
-<p>減衰振動子に入力 <span class="arithmatex">\(v\)</span> を加えた方程式</p>
-<div class="arithmatex">\[
-\ddot y+2\zeta\omega_n\dot y+\omega_n^2y=v
-\]</div>
-<p>で、状態を <span class="arithmatex">\(x_1=y,\ x_2=\dot y\)</span> と置くと、成分の式は</p>
-<div class="arithmatex">\[
-\begin{aligned}
-\dot x_1&amp;=x_2+0v\\
-\dot x_2&amp;=-\omega_n^2x_1-2\zeta\omega_nx_2+1v
-\end{aligned}
-\]</div>
-<p>となる。状態方程式 <span class="arithmatex">\(\dot{\mathbf x}=A\mathbf x+Bv\)</span> の <span class="arithmatex">\(B\)</span> は、入力 <span class="arithmatex">\(v\)</span> の係数を縦に並べた行列なので、<span class="arithmatex">\(B=(0,1)^\top\)</span> である。</p>
-<p>出力は変位 <span class="arithmatex">\(y=x_1\)</span> とするので、</p>
-<div class="arithmatex">\[
-y=1x_1+0x_2+0v
-\]</div>
-<p>となる。出力方程式 <span class="arithmatex">\(y=C\mathbf x+Dv\)</span> の状態の係数から <span class="arithmatex">\(C=(1,0)\)</span>、入力の直接項から <span class="arithmatex">\(D=0\)</span> と決まる。元の微分方程式をラプラス変換すると、独立に</p>
-<div class="arithmatex">\[
-G(s)=\frac{1}{s^2+2\zeta\omega_ns+\omega_n^2}
-\]</div>
-<p>と求まる。分子は1なので相殺はない。<span class="arithmatex">\(\zeta=0.3,\omega_n=2\)</span> の場合を計算する。</p>
-<ul>
-<li><code>ss.ss2tf(A, B, C, D)</code> は状態空間表現から分子・分母の係数配列を返す。</li>
-<li><code>np.roots</code> は多項式の根を求める。ここでは相殺がないので、分母の根が極になる。</li>
-</ul>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">scipy.signal</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]])</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]])</span>
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">]])</span>
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="n">num</span><span class="p">,</span> <span class="n">den</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">ss2tf</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">D</span><span class="p">)</span>
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="n">poles</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort_complex</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">roots</span><span class="p">(</span><span class="n">den</span><span class="p">))</span>          <span class="c1"># 伝達関数の極</span>
-<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="n">eigs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort_complex</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigvals</span><span class="p">(</span><span class="n">A</span><span class="p">))</span>    <span class="c1"># A の固有値</span>
-<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>
-<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;分母多項式:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">den</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
-<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;分子=1:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">num</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">1e-14</span><span class="p">)</span>
-<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;伝達関数の極:&quot;</span><span class="p">,</span> <span class="n">poles</span><span class="p">)</span>
-<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;A の固有値  :&quot;</span><span class="p">,</span> <span class="n">eigs</span><span class="p">)</span>
-<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;差 &lt; 1e-14:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">poles</span> <span class="o">-</span> <span class="n">eigs</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">1e-14</span><span class="p">)</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>分母多項式: [1.  1.2 4. ]
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>分子=1: True
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>伝達関数の極: [-0.6-1.9078784j -0.6+1.9078784j]
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>A の固有値  : [-0.6-1.9078784j -0.6+1.9078784j]
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>差 &lt; 1e-14: True
-</code></pre></div>
-<p>分母は <span class="arithmatex">\(s^2+1.2s+4=s^2+2\zeta\omega_ns+\omega_n^2\)</span> で、数値の極と固有値の差は <span class="arithmatex">\(10^{-14}\)</span> 未満だった。第8回は入出力のBIBO安定、ここでは初期状態からの漸近安定を調べている。極零相殺がない今回の例では、どちらも極・固有値の実部がすべて負という条件で判定できる。渦心がリアプノフ安定でも、虚軸上の極をもつ伝達関数はBIBO安定にはならない。</p>
-<div class="admonition tip">
-<p class="admonition-title">状態空間表現は一意ではない</p>
-<p>状態の取り方を変えれば <span class="arithmatex">\(A\)</span> は変わる。<span class="arithmatex">\(\tilde{\mathbf x}=T\mathbf x\)</span>（<span class="arithmatex">\(T\)</span> は正則）と置くと <span class="arithmatex">\(\tilde A=TAT^{-1}\)</span>、<span class="arithmatex">\(\tilde B=TB\)</span>、<span class="arithmatex">\(\tilde C=CT^{-1}\)</span> となるが、相似変換は固有値を変えないので <span class="arithmatex">\(\tilde A\)</span> の固有値は <span class="arithmatex">\(A\)</span> と同じであり、伝達関数 <span class="arithmatex">\(G(s)\)</span> も変わらない。<strong>同じシステムに無数の状態空間表現があり、そのすべてが同じ極をもつ</strong> ということである。</p>
-</div>
-<div class="admonition note">
-<p class="admonition-title">極零相殺があるとき</p>
-<p><span class="arithmatex">\(G(s)\)</span> の分子と分母に共通因子があると、その極は約分されて <span class="arithmatex">\(G(s)\)</span> から見えなくなる。しかし <span class="arithmatex">\(A\)</span> の固有値としては残っている。この「見えない固有値」が右半平面にあるシステムは、入出力の応答は正常に見えるのに内部状態が発散する ── 制御工学でいう <strong>可制御性・可観測性</strong> の問題であり、状態空間で見て初めて分かる危険である。伝達関数だけを見ていては気づけない、状態空間表現の利点の一つといえる。</p>
-</div>
-<h2 id="_6">まとめ</h2>
+<h2 id="_8">まとめ</h2>
 <ul>
 <li>線形系 <span class="arithmatex">\(\dot{\mathbf x}=A\mathbf x\)</span> の解は <span class="arithmatex">\(\mathbf x(t)=e^{At}\mathbf x_0\)</span>。対角化できれば <span class="arithmatex">\(\mathbf x(t)=\sum_i c_ie^{\lambda_it}\mathbf p_i\)</span> と分解され、<strong>固有ベクトルの方向ごとに指数関数で伸縮する</strong>。</li>
 <li><strong>漸近安定 <span class="arithmatex">\(\iff\)</span> すべての固有値の実部が負</strong>。実部が減衰・増大の速さ、虚部が振動の角周波数を与える（数値の差は <span class="arithmatex">\(10^{-14}\)</span> 未満）。</li>
 <li>2 次元系の平衡点は <strong>安定結節点・不安定結節点・鞍点・渦心・焦点</strong> の 5 つに分類され、退化していなければ（<span class="arithmatex">\(\det A\neq0\)</span>、重根でない）<span class="arithmatex">\(\mathrm{tr}\,A\)</span> と <span class="arithmatex">\(\det A\)</span> の 2 つの数だけで型が決まる。漸近安定の条件は <span class="arithmatex">\(\mathrm{tr}\,A&lt;0\)</span> かつ <span class="arithmatex">\(\det A&gt;0\)</span>。</li>
 <li>渦心は <span class="arithmatex">\(\mathrm{tr}A=0\)</span>、重根は <span class="arithmatex">\(\Delta=0\)</span> の境界にある。境界の両側で型は変わるが、重根の境界が安定・不安定の境界とは限らない。</li>
-<li><span class="arithmatex">\(G(s)=C(sI-A)^{-1}B+D\)</span> の未約分の分母を <span class="arithmatex">\(\det(sI-A)\)</span> と取れるので、<strong>極零相殺がなければ伝達関数の極は <span class="arithmatex">\(A\)</span> の固有値そのもの</strong>（数値の差は <span class="arithmatex">\(10^{-14}\)</span> 未満）。極零相殺がない場合、状態の漸近安定と入出力のBIBO安定を同じ実部の条件で判定できる。</li>
 </ul>
 <p>次は、この固有値による判定を <strong>非線形系</strong> へ持ち込む <a href="../linearization/">非線形系の線形化と平衡点解析</a> に進む。</p>
 

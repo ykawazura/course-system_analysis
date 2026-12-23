@@ -2904,33 +2904,35 @@
 </blockquote>
 <h2 id="_1">今回の目標</h2>
 <ul>
-<li><strong>重み付き内積</strong> と <strong>直交多項式</strong> の考え方を理解し、フーリエ級数が「直交系による展開」の一例にすぎないことを説明できる</li>
-<li><strong>Legendre 多項式</strong>・<strong>Chebyshev 多項式</strong> の性質（三項漸化式・直交性・零点と極値点）を知り、展開係数が直交射影として <span class="arithmatex">\(L^2\)</span> 最良近似を与えることを理解する</li>
-<li>等間隔点での高次補間が破綻する <strong>Runge 現象</strong> と、Chebyshev 点がそれを解消することを数値で確かめられる</li>
-<li><strong>Gauss 求積</strong>（<span class="arithmatex">\(n\)</span> 点で <span class="arithmatex">\(2n-1\)</span> 次まで厳密）と <strong>スペクトル法</strong> を実装し、展開係数の減衰の速さがそのまま計算精度になることを理解する</li>
+<li>直交展開の係数を求め、減衰関数と正規分布へ応用する</li>
+<li>Chebyshev点で補間し、等間隔点でのRunge現象と比較する</li>
+<li>Gauss求積で積分し、スペクトル法と有限差分で境界値問題を解く</li>
 </ul>
 <h2 id="11">第11回からの接続</h2>
 <p>第2回で扱ったフーリエ級数は、周期関数を <span class="arithmatex">\(\{1,\cos nx,\sin nx\}\)</span> という <strong>直交系</strong> で展開するものだった。係数が <span class="arithmatex">\(c_n=\langle f,e_n\rangle/\lVert e_n\rVert^2\)</span> という内積で書けたのは、この関数系が互いに直交していたからである。</p>
-<p>では、直交系は三角関数だけだろうか。答えは否である。区間と重みを決めれば、そこに合った直交系が必ず作れる。今回扱う <strong>直交多項式</strong> はその代表で、区間 <span class="arithmatex">\([-1,1]\)</span> で重み <span class="arithmatex">\(w=1\)</span> なら Legendre 多項式、<span class="arithmatex">\(w=1/\sqrt{1-x^2}\)</span> なら Chebyshev 多項式が現れる。第11回までは「システムを解析する」道具として変換を使ってきたが、今回は「関数を精度よく表す・微分する・積分する」ための道具として直交系を使う。</p>
+<p>三角関数以外の直交系も使える。区間と適切な重みを決め、単項式を直交化すると直交多項式が得られる。今回扱う <strong>直交多項式</strong> はその代表で、区間 <span class="arithmatex">\([-1,1]\)</span> で重み <span class="arithmatex">\(w=1\)</span> なら Legendre 多項式、<span class="arithmatex">\(w=1/\sqrt{1-x^2}\)</span> なら Chebyshev 多項式が現れる。半無限区間にはLaguerre、実数全体にはHermiteを使い、指数的に減衰する関数や正規分布にも応用する。第11回までは「システムを解析する」道具として変換を使ってきたが、今回は「関数を精度よく表す・微分する・積分する」ための道具として直交系を使う。</p>
 <h2 id="_2">なぜ多項式の直交系か</h2>
-<p>多項式は微分も積分も代入も安直にでき、コンピュータで扱いやすい。しかし <strong>点の取り方を間違えると高次の多項式補間は破綻する</strong>。<span class="arithmatex">\(1/(1+25x^2)\)</span> を等間隔 <span class="arithmatex">\(21\)</span> 点（<span class="arithmatex">\(20\)</span> 次）で補間すると、区間の端で誤差が <span class="arithmatex">\(59.8\)</span> にもなる（元の関数は高々 <span class="arithmatex">\(1\)</span> である）。これが <strong>Runge 現象</strong> で、「次数を上げれば精度が上がる」という素朴な期待を裏切る。</p>
-<p>直交多項式はこの問題に二重の答えを与える。第一に、直交系で <strong>展開</strong> すれば係数は直交射影となり、切り詰めが <span class="arithmatex">\(L^2\)</span> の意味で最良近似になる。第二に、直交多項式が定める節点 ── 数値積分なら <span class="arithmatex">\(P_n\)</span> の零点（Gauss 点）、補間や微分なら <span class="arithmatex">\(T_N\)</span> の極値点（Chebyshev–Gauss–Lobatto 点）── をサンプル点に選べば、補間も数値積分も劇的に安定・高精度になる。この考え方を微分方程式に持ち込んだものが <strong>スペクトル法</strong> で、滑らかな解なら未知数 <span class="arithmatex">\(17\)</span> 個で <span class="arithmatex">\(10^{-15}\)</span> の精度に達する ── 同じ精度を <span class="arithmatex">\(2\)</span> 次精度の有限差分で得ようとすると、未知数は天文学的な数になる。</p>
+<p>多項式は微分・積分・代入を計算しやすく、コンピュータで扱いやすい。しかし <strong>点の取り方を間違えると高次の多項式補間は破綻する</strong>。<span class="arithmatex">\(1/(1+25x^2)\)</span> を等間隔の <span class="arithmatex">\(21\)</span> 点を通る <span class="arithmatex">\(20\)</span> 次多項式で補間すると、補間曲線は区間の端付近で大きく振動し、最大誤差は <span class="arithmatex">\(59.8\)</span> になる（元の関数は高々 <span class="arithmatex">\(1\)</span> である）。この振動を <strong>Runge 現象</strong> という。この例では、等間隔点のまま次数を上げると誤差はかえって大きくなる。</p>
+<p>関数の表し方には、直交展開と補間の違いがある。直交展開では内積から係数を求め、切り詰めた和は重み付き <span class="arithmatex">\(L^2\)</span> 誤差を最小にする。補間では指定点を通る多項式を求めるため、点の取り方が誤差を左右する。Chebyshev点は両端に密集し、今回のRunge関数を等間隔点より小さい誤差で補間できる。</p>
+<p>Chebyshev展開は微分方程式にも使える。解をChebyshev多項式の和で近似し、展開係数を、内部のChebyshev点での微分方程式と両端の境界条件から決める。今回は同じ境界値問題を2次精度の有限差分でも解き、未知数の個数をそろえて精度を比べる。解析的な解では、スペクトル法の誤差が次数とともに急速に減る。</p>
 <div class="admonition info">
 <p class="admonition-title">今回の題材</p>
-<p>前半は <span class="arithmatex">\([-1,1]\)</span> 上の Legendre・Chebyshev 多項式を題材に、<strong>直交性</strong>（グラム行列の非対角が <span class="arithmatex">\(10^{-16}\)</span>）、<strong>三項漸化式</strong>、<span class="arithmatex">\(e^x\)</span> の展開が同じ次数の Taylor 展開より <span class="arithmatex">\(L^2\)</span> 誤差で小さいこと（<span class="arithmatex">\(5\)</span> 次で <span class="arithmatex">\(14.3\)</span> 倍）、そして <strong>Runge 関数の補間</strong>（<span class="arithmatex">\(n=20\)</span> で等間隔 <span class="arithmatex">\(59.8\)</span> 対 Chebyshev <span class="arithmatex">\(0.018\)</span>）を確かめる。後半は <strong>Gauss–Legendre 求積</strong>（<span class="arithmatex">\(5\)</span> 点で <span class="arithmatex">\(9\)</span> 次まで誤差 <span class="arithmatex">\(10^{-16}\)</span>、<span class="arithmatex">\(10\)</span> 次で <span class="arithmatex">\(2.9\times10^{-3}\)</span>）、<strong>Chebyshev 微分行列</strong>、そして境界値問題 <span class="arithmatex">\(u''-u=f,\ u(\pm1)=0\)</span> を <strong>スペクトル法</strong>（未知数 <span class="arithmatex">\(17\)</span> 個で誤差 <span class="arithmatex">\(4.0\times10^{-15}\)</span>）と <strong>有限差分</strong>（未知数 <span class="arithmatex">\(257\)</span> 個で <span class="arithmatex">\(2.7\times10^{-5}\)</span>）で解き比べる。</p>
+<p>前半では、単項式をGram–Schmidtで直交化してLegendre多項式を作り、内積による係数の計算と最良近似の根拠を調べる。<span class="arithmatex">\(f(x)=e^x\)</span>、区間 <span class="arithmatex">\([-1,1]\)</span>、重み1を使い、同じ次数のTaylor展開と <span class="arithmatex">\(L^2\)</span> 誤差を比較する。Runge関数 <span class="arithmatex">\(1/(1+25x^2)\)</span> の20次補間では、等間隔点とChebyshev点の最大誤差を比べる。</p>
+<p>LaguerreとHermiteでは、多項式の重みと基底に掛ける包絡線を区別する。<span class="arithmatex">\(e^{-x}\cos2x\)</span> と <span class="arithmatex">\(e^{-x^2}\cos3x\)</span> を、それぞれの指数因子を保って近似する。正規分布には確率論版Hermiteを使い、基準の正規分布とそこからのずれを分け、ずれを次数ごとの係数で表す。</p>
+<p>後半ではGauss–Legendre求積を使い、5点公式が9次までの多項式を厳密に積分することを調べる。次にChebyshev展開の係数を求めて <span class="arithmatex">\(u''-u=-(2+4x)e^x\)</span>、<span class="arithmatex">\(u(\pm1)=0\)</span> を解く。厳密解 <span class="arithmatex">\(u=(1-x^2)e^x\)</span> と比べると、スペクトル法は未知数17個で誤差 <span class="arithmatex">\(10^{-14}\)</span> 未満となる。同じ未知数の2次精度有限差分の誤差は約 <span class="arithmatex">\(6.9\times10^{-3}\)</span> である。</p>
 </div>
 <h2 id="_3">このページの構成</h2>
 <ul>
-<li><a href="orthogonal-polynomials/">直交多項式と最良近似</a> — 重み付き内積、Legendre 多項式と三項漸化式、直交射影による <span class="arithmatex">\(L^2\)</span> 最良近似、Chebyshev 多項式と Runge 現象</li>
-<li><a href="spectral-methods/">Gauss 求積とスペクトル法</a> — Gauss–Legendre 求積、台形則との収束比較、Chebyshev 微分行列、スペクトル法による境界値問題</li>
+<li><a href="orthogonal-polynomials/">直交多項式と最良近似</a> — 重み付き内積、Legendre 多項式と三項漸化式、直交射影による <span class="arithmatex">\(L^2\)</span> 最良近似、Chebyshev 多項式と補間（Chebyshev点と Runge 現象）、Laguerre・Hermiteの区間と包絡線、正規分布へのHermite展開</li>
+<li><a href="spectral-methods/">Gauss 求積とスペクトル法</a> — Gauss–Legendre 求積、台形則との収束比較、Chebyshev展開の係数を求める選点法、境界値問題でのスペクトル法と有限差分の比較</li>
 </ul>
 <h2 id="_4">演習</h2>
 <ul>
-<li><a href="exercises/">演習問題</a> — 直交性の確認と Legendre 展開、Gauss 求積と台形則の比較、スペクトル法による境界値問題</li>
+<li><a href="exercises/">演習問題</a> — 正規分布からのずれのHermite展開。次数 <span class="arithmatex">\(M\)</span> とずれの大きさ <span class="arithmatex">\(\varepsilon\)</span> を変えて描く</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">前提</p>
-<p>第2回のフーリエ級数（直交系・展開係数・Parseval の等式）、線形代数（内積・射影・連立一次方程式）、微分積分（部分積分・Taylor 展開）を使う。Python は <code>numpy</code>（とくに <code>numpy.polynomial</code>）と <code>scipy</code> の範囲で、新しいライブラリは追加しない。環境がまだの場合は第1回の <a href="../week01/setup-colab/">Google Colab</a> または <a href="../week01/setup-local/">ローカル環境</a> を参照のこと。</p>
+<p>第2回のフーリエ級数（直交系・展開係数・パーセバルの定理）、線形代数（内積・射影・連立一次方程式）、微分積分（部分積分・Taylor 展開）を使う。Python は <code>numpy</code>（とくに <code>numpy.polynomial</code>）と <code>scipy</code> の範囲で、新しいライブラリは追加しない。環境がまだの場合は第1回の <a href="../week01/setup-colab/">Google Colab</a> または <a href="../week01/setup-local/">ローカル環境</a> を参照のこと。</p>
 </div>
 
 

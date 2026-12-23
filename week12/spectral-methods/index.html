@@ -2306,32 +2306,99 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Gauss–Legendre 求積">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多項式でない関数の積分
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一般の積分区間への変換
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
   <a href="#chebyshev" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Chebyshev 微分行列
+        Chebyshev展開で境界値問題を解く
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+    <nav class="md-nav" aria-label="Chebyshev展開で境界値問題を解く">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        スペクトル法による境界値問題
+        比較する境界値問題
       
     </span>
   </a>
   
 </li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方程式と境界条件から係数を求める
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        有限差分で同じ問題を解く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        解と誤差の比較
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         まとめ
@@ -2824,32 +2891,99 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Gauss–Legendre 求積">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多項式でない関数の積分
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一般の積分区間への変換
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
   <a href="#chebyshev" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Chebyshev 微分行列
+        Chebyshev展開で境界値問題を解く
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+    <nav class="md-nav" aria-label="Chebyshev展開で境界値問題を解く">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        スペクトル法による境界値問題
+        比較する境界値問題
       
     </span>
   </a>
   
 </li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方程式と境界条件から係数を求める
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        有限差分で同じ問題を解く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        解と誤差の比較
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         まとめ
@@ -2877,13 +3011,15 @@
 
 
 <h1 id="gauss">Gauss 求積とスペクトル法</h1>
-<p>前ページでは直交多項式を「関数を展開する道具」として使った。ここでは、それが定める <strong>サンプル点</strong> に注目する。数値積分には <span class="arithmatex">\(P_n\)</span> の零点（Gauss 点）を、微分と微分方程式には <span class="arithmatex">\(T_N\)</span> の極値点（Chebyshev–Gauss–Lobatto 点）を選ぶ。サンプル点をこう取り替えるだけで、数値積分は同じ点数で桁違いに正確になり、微分方程式の解法は誤差が指数的に減る <strong>スペクトル法</strong> になる。展開係数の減衰の速さが、そのまま計算精度に化けるのがこの章の主題である。</p>
+<p>前ページでは直交多項式を「関数を展開する道具」として使った。ここでは、それが定める <strong>サンプル点</strong> に注目する。数値積分には <span class="arithmatex">\(P_n\)</span> の零点（Gauss 点）を、微分方程式には <span class="arithmatex">\(T_N\)</span> の内部の極値点と両端点（Chebyshev点）を選ぶ。微分方程式では、解のChebyshev展開の係数を、内部のChebyshev点での方程式と両端の境界条件から決める。このように、解を全区間で展開して微分方程式を解く方法を <strong>スペクトル法</strong> と呼ぶ。解が解析的な場合には、次数とともに誤差が急速に減る。</p>
 <h2 id="gausslegendre">Gauss–Legendre 求積</h2>
+<p>直交展開の係数は積分で求める。Gauss求積を使う目的は、その積分を少ない関数評価で精度よく計算することである。節点と重みを選ぶことで、<span class="arithmatex">\(n\)</span> 点で <span class="arithmatex">\(2n-1\)</span> 次までの多項式を厳密に積分できる。例えば5点なら9次まで厳密である。多項式でよく近似できる滑らかな関数でも、少ない点で高精度を得やすい。</p>
 <p><span class="arithmatex">\(\int_{-1}^{1}f(x)\,dx\)</span> を、節点 <span class="arithmatex">\(x_i\)</span> と重み <span class="arithmatex">\(w_i\)</span> による和</p>
 <div class="arithmatex">\[
-\int_{-1}^{1}f(x)\,dx\simeq\sum_{i=1}^{n}w_i\,f(x_i)
+\int_{-1}^{1}f(x)\,dx\approx\sum_{i=1}^{n}w_i\,f(x_i)
 \]</div>
-<p>で近似する。台形則や Simpson 則では節点をあらかじめ等間隔に固定し、重みだけを選んでいた。しかし節点も自由に選べるとすれば、決められる量は <span class="arithmatex">\(2n\)</span> 個（<span class="arithmatex">\(x_i\)</span> が <span class="arithmatex">\(n\)</span> 個、<span class="arithmatex">\(w_i\)</span> が <span class="arithmatex">\(n\)</span> 個）ある。<span class="arithmatex">\(2n\)</span> 個の条件を課せるのだから、原理的には <span class="arithmatex">\(2n-1\)</span> 次までの多項式を厳密に積分できるはずである。それを実現するのが <strong>Gauss–Legendre 求積</strong> で、答えは驚くほど簡潔である。</p>
+<p>で近似する。<span class="arithmatex">\(w_i\)</span> は求積の重みで、内積の重み関数 <span class="arithmatex">\(w(x)=1\)</span> とは別のものである。</p>
+<p>台形則や Simpson 則では節点をあらかじめ等間隔に固定し、重みだけを選んでいた。しかし節点も自由に選べるとすれば、決められる量は <span class="arithmatex">\(2n\)</span> 個（<span class="arithmatex">\(x_i\)</span> が <span class="arithmatex">\(n\)</span> 個、<span class="arithmatex">\(w_i\)</span> が <span class="arithmatex">\(n\)</span> 個）ある。<span class="arithmatex">\(2n\)</span> 個の条件を課せるのだから、原理的には <span class="arithmatex">\(2n-1\)</span> 次までの多項式を厳密に積分できるはずである。それを実現するのが <strong>Gauss–Legendre 求積</strong> である。</p>
 <div class="admonition info">
 <p class="admonition-title">Gauss–Legendre 求積</p>
 <p>節点 <span class="arithmatex">\(x_i\)</span> を <strong><span class="arithmatex">\(P_n\)</span> の <span class="arithmatex">\(n\)</span> 個の零点</strong> に、重みを</p>
@@ -2892,166 +3028,378 @@ w_i=\frac{2}{(1-x_i^2)\,[P_n'(x_i)]^2}
 \]</div>
 <p>に取ると、<span class="arithmatex">\(2n-1\)</span> 次以下のすべての多項式に対して上の近似は <strong>厳密</strong> になる。<span class="arithmatex">\(5\)</span> 点でも <span class="arithmatex">\(9\)</span> 次多項式が誤差なしで積分できる。</p>
 </div>
-<p><span class="arithmatex">\(5\)</span> 点公式で確かめる。節点が本当に <span class="arithmatex">\(P_5\)</span> の零点であること、重みの和が区間の長さ <span class="arithmatex">\(2\)</span> になること、そして <span class="arithmatex">\(9\)</span> 次まで厳密で <span class="arithmatex">\(10\)</span> 次で誤差が出ることを見る。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy.polynomial.legendre</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">leg</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">xq</span><span class="p">,</span> <span class="n">wq</span> <span class="o">=</span> <span class="n">leg</span><span class="o">.</span><span class="n">leggauss</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;節点 x_i:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">xq</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;重み w_i:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">wq</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">z5</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">leg</span><span class="o">.</span><span class="n">legroots</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">6</span><span class="p">)[</span><span class="mi">5</span><span class="p">])</span><span class="o">.</span><span class="n">real</span><span class="p">)</span>  <span class="c1"># 版により複素数で返るので実部</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;P5 の零点:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">z5</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;重みの和 = </span><span class="si">{</span><span class="n">wq</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2">（区間の長さ 2 に等しい）&quot;</span><span class="p">)</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">num</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">wq</span> <span class="o">*</span> <span class="n">xq</span><span class="o">**</span><span class="n">m</span><span class="p">)</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">exact</span> <span class="o">=</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="n">m</span> <span class="o">%</span> <span class="mi">2</span> <span class="k">else</span> <span class="mi">2</span><span class="o">/</span><span class="p">(</span><span class="n">m</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;∫x^</span><span class="si">{</span><span class="n">m</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">dx: 数値=</span><span class="si">{</span><span class="n">num</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2">  厳密=</span><span class="si">{</span><span class="n">exact</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2">&quot;</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>          <span class="sa">f</span><span class="s2">&quot;  誤差=</span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">num</span><span class="o">-</span><span class="n">exact</span><span class="p">)</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<details class="note">
+<summary>補足：2n−1次まで厳密になる理由</summary>
+<p>厳密性は、多項式の割り算と直交性から分かる。まず、重み <span class="arithmatex">\(w_i\)</span> を、<span class="arithmatex">\(n-1\)</span> 次以下の多項式を正確に積分するように選ぶ。これは、各節点で1、それ以外の節点で0となる補間多項式を積分して重みとすれば実現できる。</p>
+<p>任意の <span class="arithmatex">\(2n-1\)</span> 次以下の多項式 <span class="arithmatex">\(h\)</span> を <span class="arithmatex">\(P_n\)</span> で割ると、</p>
+<div class="arithmatex">\[
+h=qP_n+r,\qquad \deg q\le n-1,\quad \deg r\le n-1
+\]</div>
+<p>と書ける。<span class="arithmatex">\(qP_n\)</span> の積分は直交性により0であり、各Gauss点でも <span class="arithmatex">\(P_n(x_i)=0\)</span> なので、</p>
+<div class="arithmatex">\[
+\int_{-1}^{1}h(x)\,dx=\int_{-1}^{1}r(x)\,dx
+\]</div>
+<div class="arithmatex">\[
+\sum_i w_i h(x_i)=\sum_i w_i r(x_i)=\int_{-1}^{1}r(x)\,dx
+\]</div>
+<p>となる。最後の等号に、<span class="arithmatex">\(n-1\)</span> 次以下での厳密性を使った。これで <span class="arithmatex">\(2n-1\)</span> 次以下のすべての多項式を厳密に積分できる。</p>
+</details>
+<p><span class="arithmatex">\(5\)</span> 点公式で確かめる。節点が本当に <span class="arithmatex">\(P_5\)</span> の零点であること、重みの和が区間の長さ <span class="arithmatex">\(2\)</span> になること、そして <span class="arithmatex">\(9\)</span> 次まで厳密で <span class="arithmatex">\(10\)</span> 次で誤差が出ることを見る。<code>leg.legroots(c)</code> はLegendre展開の零点を返す。ここでは実数の零点だけなので、<code>.real</code> で実部を取り出す。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">xq</span><span class="p">,</span> <span class="n">wq</span> <span class="o">=</span> <span class="n">leg</span><span class="o">.</span><span class="n">leggauss</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;節点 x_i:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">xq</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;重み w_i:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">wq</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">z5</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">leg</span><span class="o">.</span><span class="n">legroots</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">6</span><span class="p">)[</span><span class="mi">5</span><span class="p">])</span><span class="o">.</span><span class="n">real</span><span class="p">)</span>  <span class="c1"># 版により複素数で返るので実部</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;P5 の零点:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">z5</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;重みの和 = </span><span class="si">{</span><span class="n">wq</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2">（区間の長さ 2 に等しい）&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">num</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">wq</span> <span class="o">*</span> <span class="n">xq</span><span class="o">**</span><span class="n">m</span><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">exact</span> <span class="o">=</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="n">m</span> <span class="o">%</span> <span class="mi">2</span> <span class="k">else</span> <span class="mi">2</span><span class="o">/</span><span class="p">(</span><span class="n">m</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;∫x^</span><span class="si">{</span><span class="n">m</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">dx: 数値=</span><span class="si">{</span><span class="n">num</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2">  厳密=</span><span class="si">{</span><span class="n">exact</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2">&quot;</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>          <span class="sa">f</span><span class="s2">&quot;  誤差 &lt; 1e-14: </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">num</span><span class="o">-</span><span class="n">exact</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1e-14</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">num</span><span class="o">-</span><span class="n">exact</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mf">1e-14</span><span class="p">:</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;誤差=</span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">num</span><span class="o">-</span><span class="n">exact</span><span class="p">)</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>節点 x_i: [-0.90618  -0.538469  0.        0.538469  0.90618 ]
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>重み w_i: [0.236927 0.478629 0.568889 0.478629 0.236927]
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>P5 の零点: [-0.90618  -0.538469 -0.        0.538469  0.90618 ]
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>重みの和 = 2.000000000000（区間の長さ 2 に等しい）
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>∫x^ 8dx: 数値=0.222222222222  厳密=0.222222222222  誤差=1.67e-16
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>∫x^ 9dx: 数値=0.000000000000  厳密=0.000000000000  誤差=0.00e+00
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>∫x^10dx: 数値=0.178886369363  厳密=0.181818181818  誤差=2.93e-03
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>∫x^ 8dx: 数値=0.222222222222  厳密=0.222222222222  誤差 &lt; 1e-14: True
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>∫x^ 9dx: 数値=0.000000000000  厳密=0.000000000000  誤差 &lt; 1e-14: True
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>∫x^10dx: 数値=0.178886369363  厳密=0.181818181818  誤差 &lt; 1e-14: False
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>誤差=2.93e-03
 </code></pre></div>
-<p>節点は <span class="arithmatex">\(P_5\)</span> の零点と完全に一致し、<span class="arithmatex">\(8\)</span> 次・<span class="arithmatex">\(9\)</span> 次は機械精度で厳密、<span class="arithmatex">\(10\)</span> 次（<span class="arithmatex">\(=2n\)</span> 次）で初めて <span class="arithmatex">\(2.9\times10^{-3}\)</span> の誤差が出る。理論の <span class="arithmatex">\(2n-1=9\)</span> という境目がそのまま数値に現れている。</p>
-<p>多項式でない関数ではどうか。<span class="arithmatex">\(g(x)=e^x\cos 4x\)</span>（原始関数が <span class="arithmatex">\(e^x(\cos 4x+4\sin 4x)/17\)</span> なので厳密値が書ける）を、<strong>同じ節点数</strong> の台形則と比べる。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">g</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">x</span><span class="p">)</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">exact</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="o">+</span> <span class="mi">4</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>         <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="o">-</span> <span class="mi">4</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">4</span><span class="p">)))</span> <span class="o">/</span> <span class="mi">17</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;厳密値 = </span><span class="si">{</span><span class="n">exact</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">):</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">xg</span><span class="p">,</span> <span class="n">wg</span> <span class="o">=</span> <span class="n">leg</span><span class="o">.</span><span class="n">leggauss</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="n">xt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;n=</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">: Gauss 誤差=</span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">wg</span><span class="o">*</span><span class="n">g</span><span class="p">(</span><span class="n">xg</span><span class="p">))</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">exact</span><span class="p">)</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">   &quot;</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>          <span class="sa">f</span><span class="s2">&quot;台形則 誤差=</span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">trapezoid</span><span class="p">(</span><span class="n">g</span><span class="p">(</span><span class="n">xt</span><span class="p">),</span><span class="w"> </span><span class="n">xt</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">exact</span><span class="p">)</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<p>節点は表示した桁で <span class="arithmatex">\(P_5\)</span> の零点と一致し、<span class="arithmatex">\(8\)</span> 次・<span class="arithmatex">\(9\)</span> 次は機械精度で厳密、<span class="arithmatex">\(10\)</span> 次（<span class="arithmatex">\(=2n\)</span> 次）で初めて <span class="arithmatex">\(2.9\times10^{-3}\)</span> の誤差が出る。理論の <span class="arithmatex">\(2n-1=9\)</span> という境目がそのまま数値に現れている。</p>
+<p>節点が <span class="arithmatex">\(P_5\)</span> の零点であることを曲線で確認し、積分の重みも描く。<code>stem</code> は各値を線と点で示す。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xx</span><span class="p">,</span> <span class="n">leg</span><span class="o">.</span><span class="n">legval</span><span class="p">(</span><span class="n">xx</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">6</span><span class="p">)[</span><span class="mi">5</span><span class="p">]),</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;$P_5$&quot;</span><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xq</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">xq</span><span class="p">),</span> <span class="s2">&quot;o&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Gauss nodes&quot;</span><span class="p">)</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;gray&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">.5</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;$x$&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;$P_5(x)$&quot;</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">stem</span><span class="p">(</span><span class="n">xq</span><span class="p">,</span> <span class="n">wq</span><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;$x_i$&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;$w_i$&quot;</span><span class="p">)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>厳密値 = -0.639928454472
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>n= 4: Gauss 誤差=3.034e-03   台形則 誤差=2.987e-01
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>n= 8: Gauss 誤差=9.906e-09   台形則 誤差=5.354e-02
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>n=16: Gauss 誤差=5.551e-16   台形則 誤差=1.159e-02
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>n=32: Gauss 誤差=0.000e+00   台形則 誤差=2.709e-03
-</code></pre></div>
-<p>台形則は <span class="arithmatex">\(n\)</span> を <span class="arithmatex">\(4\)</span> 倍しても誤差が <span class="arithmatex">\(1/16\)</span> 程度にしか減らない（<span class="arithmatex">\(O(n^{-2})\)</span> の代数収束）。Gauss は <span class="arithmatex">\(n=16\)</span> で機械精度に達し、それ以上は改善する余地がない。<strong>関数を評価する回数が同じでも、点の置き方だけでこれだけ違う</strong>。</p>
+<p>次の図は、同じ図を日本語のラベルを付けて描き直したものである。</p>
 <figure>
-  <img alt="Gauss–Legendre 求積の節点と台形則との収束比較" src="../img/quadrature.png" width="900" />
+  <img alt="Gauss点と積分の重み" src="../img/gauss_nodes.png" width="1000" />
 <br />
-<figcaption>左：$e^x\cos 4x$ の積分を Gauss–Legendre $5$ 点で近似した様子。棒の幅が重み $w_i$ に比例し、赤い点が節点（$P_5$ の零点）である。区間の端に寄った不等間隔の配置になっている。右：同じ節点数での絶対誤差。台形則（赤）は $O(n^{-2})$ の直線に沿うが、Gauss（青）は $n=16$ で機械精度に到達する。縦軸は対数で、$n=16$ では $13$ 桁の差がついている。</figcaption>
+<figcaption>左は $P_5$ と、その零点に置いた5個の節点である。右の高さは積分の重み $w_i$ を表す。</figcaption>
 </figure>
+<h3 id="_1">多項式でない関数の積分</h3>
+<p>多項式でない関数の例として、<span class="arithmatex">\(g(x)=1/(1+x^2)\)</span> を区間 <span class="arithmatex">\([-1,1]\)</span> で積分する。原始関数が分かるので、解析的な厳密値</p>
+<div class="arithmatex">\[
+\int_{-1}^{1}\frac{dx}{1+x^2}=\left[\arctan x\right]_{-1}^{1}=\frac{\pi}{2}
+\]</div>
+<p>と比べて、数値積分の誤差を求められる。Gauss求積と第2回で扱った台形則で、関数を評価する点の個数をそろえる。</p>
+<ul>
+<li><code>np.trapezoid(y, x)</code> は、サンプル値を直線で結んだ台形則で積分する。</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">g</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">return</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">exact</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;厳密値 = </span><span class="si">{</span><span class="n">exact</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">):</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">xg</span><span class="p">,</span> <span class="n">wg</span> <span class="o">=</span> <span class="n">leg</span><span class="o">.</span><span class="n">leggauss</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="n">xt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="n">eg</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">wg</span><span class="o">*</span><span class="n">g</span><span class="p">(</span><span class="n">xg</span><span class="p">))</span> <span class="o">-</span> <span class="n">exact</span><span class="p">)</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="n">et</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">trapezoid</span><span class="p">(</span><span class="n">g</span><span class="p">(</span><span class="n">xt</span><span class="p">),</span> <span class="n">xt</span><span class="p">)</span> <span class="o">-</span> <span class="n">exact</span><span class="p">)</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    <span class="n">result</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">eg</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">if</span> <span class="n">eg</span> <span class="o">&gt;=</span> <span class="mf">1e-14</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">eg</span> <span class="o">&lt;</span> <span class="mf">1e-14</span><span class="p">)</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="n">label</span> <span class="o">=</span> <span class="s2">&quot;Gauss 誤差&quot;</span> <span class="k">if</span> <span class="n">eg</span> <span class="o">&gt;=</span> <span class="mf">1e-14</span> <span class="k">else</span> <span class="s2">&quot;Gauss 誤差 &lt; 1e-14&quot;</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;n=</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">result</span><span class="si">}</span><span class="s2">   台形則 誤差=</span><span class="si">{</span><span class="n">et</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>厳密値 = 1.570796326795
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>n= 4: Gauss 誤差=2.169e-03   台形則 誤差=3.746e-02
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>n= 8: Gauss 誤差=1.914e-06   台形則 誤差=6.802e-03
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>n=16: Gauss 誤差=1.452e-12   台形則 誤差=1.481e-03
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>n=32: Gauss 誤差 &lt; 1e-14=True   台形則 誤差=3.469e-04
+</code></pre></div>
+<p>台形則の誤差は点の間隔 <span class="arithmatex">\(h=2/(n-1)\)</span> の2乗に比例するので、<span class="arithmatex">\(n\)</span> が大きければ <span class="arithmatex">\(n^{-2}\)</span> に比例するとみなせる。<span class="arithmatex">\(n\)</span> を <span class="arithmatex">\(2\)</span> 倍にすると約 <span class="arithmatex">\(1/4\)</span> である。Gauss求積の誤差は、点を1つ増やすごとに約 <span class="arithmatex">\(1/6\)</span> になり、<span class="arithmatex">\(n=32\)</span> では <span class="arithmatex">\(10^{-14}\)</span> を下回る。関数を評価する回数が同じでも、節点と重みの選び方によって誤差がこれだけ違う。</p>
+<p>誤差の減り方は、対数を取ると直線の傾きとして読み取れる。誤差が <span class="arithmatex">\(n^{-2}\)</span> に比例する場合と、<span class="arithmatex">\(e^{-cn}\)</span>（<span class="arithmatex">\(c&gt;0\)</span>）に比例する場合は、それぞれ</p>
+<div class="arithmatex">\[
+\log(\text{誤差})=-2\log n+\text{定数},\qquad
+\ln(\text{誤差})=-cn+\text{定数}
+\]</div>
+<p>となる。前者は両方の軸を対数目盛にした図で傾き <span class="arithmatex">\(-2\)</span> の直線になり、後者は縦軸だけを対数目盛にした図で直線になる。そこで、同じ誤差を2通りの軸で描く。</p>
+<ul>
+<li><code>ax.loglog</code> は、縦軸と横軸の両方を対数目盛にして描く。<code>ax.semilogy</code> は縦軸だけを対数目盛にする。</li>
+<li>灰色の破線は、<span class="arithmatex">\(n^{-2}\)</span> と <span class="arithmatex">\(e^{-cn}\)</span> に比例する目安の線である。傾きを見比べやすいように、誤差の少し上に置く。</li>
+<li><code>rate</code> は <span class="arithmatex">\(c\)</span> の理論値で、この関数では <span class="arithmatex">\(c=2\ln(1+\sqrt2)\approx1.76\)</span> である。</li>
+<li>対数軸で0を表示できないため、描画に限って <span class="arithmatex">\(10^{-16}\)</span> 未満の値を <span class="arithmatex">\(10^{-16}\)</span> に置く。</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">n_trap</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="mi">512</span><span class="p">])</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">n_gauss</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">33</span><span class="p">)</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">etrap</span><span class="p">,</span> <span class="n">egauss</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">n_trap</span><span class="p">:</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">xt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="n">etrap</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">trapezoid</span><span class="p">(</span><span class="n">g</span><span class="p">(</span><span class="n">xt</span><span class="p">),</span> <span class="n">xt</span><span class="p">)</span> <span class="o">-</span> <span class="n">exact</span><span class="p">))</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">n_gauss</span><span class="p">:</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="n">xg</span><span class="p">,</span> <span class="n">wg</span> <span class="o">=</span> <span class="n">leg</span><span class="o">.</span><span class="n">leggauss</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    <span class="n">egauss</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">wg</span><span class="o">*</span><span class="n">g</span><span class="p">(</span><span class="n">xg</span><span class="p">))</span> <span class="o">-</span> <span class="n">exact</span><span class="p">))</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="n">egauss</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">egauss</span><span class="p">,</span> <span class="mf">1e-16</span><span class="p">)</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="n">rate</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="n">nl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">21</span><span class="p">)</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">n_trap</span><span class="p">,</span> <span class="n">etrap</span><span class="p">,</span> <span class="s2">&quot;o-&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;C3&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Trapezoidal&quot;</span><span class="p">)</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">n_gauss</span><span class="p">,</span> <span class="n">egauss</span><span class="p">,</span> <span class="s2">&quot;s-&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;C0&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Gauss&quot;</span><span class="p">)</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">n_trap</span><span class="p">,</span> <span class="mf">1.0</span><span class="o">/</span><span class="n">n_trap</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;gray&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>               <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;$\propto n^{-2}$&quot;</span><span class="p">)</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">n_trap</span><span class="p">[:</span><span class="mi">4</span><span class="p">],</span> <span class="n">etrap</span><span class="p">[:</span><span class="mi">4</span><span class="p">],</span> <span class="s2">&quot;o-&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;C3&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Trapezoidal&quot;</span><span class="p">)</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">n_gauss</span><span class="p">,</span> <span class="n">egauss</span><span class="p">,</span> <span class="s2">&quot;s-&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;C0&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Gauss&quot;</span><span class="p">)</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">nl</span><span class="p">,</span> <span class="mi">20</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">rate</span><span class="o">*</span><span class="n">nl</span><span class="p">),</span> <span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;gray&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>                 <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;$\propto e^{-cn}$&quot;</span><span class="p">)</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;number of nodes&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;absolute error&quot;</span><span class="p">)</span>
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<p>次の図は、同じ図を日本語のラベルを付けて描き直したものである。</p>
+<figure>
+  <img alt="Gauss求積と台形則の誤差" src="../img/gauss_convergence.png" width="1000" />
+<br />
+<figcaption>$g(x)=1/(1+x^2)$ の積分誤差。左は両対数、右は縦軸だけ対数で、破線は目安の線である。台形則は左で傾き $-2$ の直線になり、Gauss求積は右で直線になる。Gauss求積の誤差が $10^{-15}$ 付近で止まるのは丸め誤差のためである。</figcaption>
+</figure>
+<p>台形則の誤差のように、<span class="arithmatex">\(n^{-2}\)</span> に比例して減ることを <strong>2次精度</strong> と呼ぶ。一般に、<span class="arithmatex">\(n^{-p}\)</span> に比例すれば <span class="arithmatex">\(p\)</span> 次精度である。これに対し、Gauss求積の誤差のように、どの <span class="arithmatex">\(n^{-m}\)</span>（<span class="arithmatex">\(m=1,2,\dots\)</span>）よりも速く減ることを <strong>スペクトル精度</strong>（spectral accuracy）と呼ぶ。<span class="arithmatex">\(e^{-cn}\)</span> に比例する減り方は、その代表的な場合である。</p>
+<p><span class="arithmatex">\(c\)</span> の値は、関数を複素数の範囲に広げたときに発散する点で決まる。<span class="arithmatex">\(1/(1+x^2)\)</span> では <span class="arithmatex">\(x=\pm i\)</span> である。発散する点が区間 <span class="arithmatex">\([-1,1]\)</span> に近づくと <span class="arithmatex">\(c\)</span> は0に近づき、Gauss求積の誤差は減りにくくなる。<span class="arithmatex">\(e^x\)</span> のように発散する点をもたない関数では、誤差は <span class="arithmatex">\(e^{-cn}\)</span> より速く減る。</p>
+<h3 id="_2">一般の積分区間への変換</h3>
+<p>区間 <span class="arithmatex">\([a,b]\)</span> の積分は、<span class="arithmatex">\(t\in[-1,1]\)</span> への変数変換</p>
+<div class="arithmatex">\[
+x=\frac{b-a}{2}t+\frac{a+b}{2},\qquad dx=\frac{b-a}{2}\,dt
+\]</div>
+<p>を使って計算する。<span class="arithmatex">\([-1,1]\)</span> の公式の節点と重みを <span class="arithmatex">\(x_i,w_i\)</span> とすると、</p>
+<div class="arithmatex">\[
+\int_a^bf(x)\,dx\approx\frac{b-a}{2}\sum_iw_i f\!\left(\frac{b-a}{2}x_i+\frac{a+b}{2}\right)
+\]</div>
+<p>となる。区間を変えても、速い収束には関数の滑らかさが必要である。</p>
 <div class="admonition tip">
-<p class="admonition-title">区間が <span class="arithmatex">\([-1,1]\)</span> でないとき</p>
-<p>一般の <span class="arithmatex">\([a,b]\)</span> には <span class="arithmatex">\(x=\frac{b-a}{2}t+\frac{a+b}{2}\)</span> と変数変換すればよく、積分は <span class="arithmatex">\(\frac{b-a}{2}\sum_i w_i f(x(t_i))\)</span> になる。無限区間や特異性のある被積分関数には、重みを合わせた Laguerre 型・Chebyshev 型の Gauss 公式がある。<code>scipy.integrate.quad</code> が内部で使っているのも、この系統の適応型 Gauss 公式（Gauss–Kronrod）である。</p>
+<p class="admonition-title">ほかのGauss型の公式</p>
+<p>無限区間や特異性のある被積分関数には、重みを合わせた Laguerre 型・Chebyshev 型の Gauss 公式がある。<code>scipy.integrate.quad</code> が内部で使っているのも、この系統の適応型 Gauss 公式（Gauss–Kronrod）である。</p>
 </div>
-<h2 id="chebyshev">Chebyshev 微分行列</h2>
-<p>積分の次は微分である。節点上の値 <span class="arithmatex">\(u_j=u(x_j)\)</span> から導関数の値 <span class="arithmatex">\(u'(x_j)\)</span> を求めたい。有限差分は近傍の <span class="arithmatex">\(2\sim3\)</span> 点しか使わないが、ここでは <strong>全節点を通る補間多項式を微分する</strong>。節点を Chebyshev–Gauss–Lobatto 点 <span class="arithmatex">\(x_j=\cos(\pi j/N)\)</span> に取れば、この操作は行列の掛け算</p>
+<h2 id="chebyshev">Chebyshev展開で境界値問題を解く</h2>
+<p>スペクトル法では、解を区間全体の多項式で近似する。<span class="arithmatex">\(N\)</span> 次までのChebyshev展開を</p>
 <div class="arithmatex">\[
-\mathbf u'\simeq D\,\mathbf u
+u_N(x)=\sum_{k=0}^{N}a_kT_k(x)
 \]</div>
-<p>で書ける。<span class="arithmatex">\(D\)</span> が <strong>Chebyshev 微分行列</strong> で、成分は明示的に与えられる（<span class="arithmatex">\(c_0=c_N=2\)</span>、その他 <span class="arithmatex">\(c_j=1\)</span>）。</p>
+<p>と置く。多項式なので、2階微分も項ごとに計算できる。多項式の微分はPythonで計算できる。</p>
 <div class="arithmatex">\[
-D_{ij}=\frac{c_i(-1)^{i+j}}{c_j\,(x_i-x_j)}\ (i\ne j),
-\qquad
-D_{ii}=-\sum_{j\ne i}D_{ij}
+u_N''(x)=\sum_{k=0}^{N}a_kT_k''(x)
 \]</div>
-<p>対角成分を「行和が <span class="arithmatex">\(0\)</span> になるように」定めているのがポイントで、定数関数の微分がきっちり <span class="arithmatex">\(0\)</span> になる。<span class="arithmatex">\(2\)</span> 階微分は <span class="arithmatex">\(D^2\)</span> でよい。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">cheb_diff</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Chebyshev-Gauss-Lobatto 点 x_j=cos(pi j/N) 上の微分行列 D と節点 x。&quot;&quot;&quot;</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">N</span><span class="p">)</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="n">N</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">c</span> <span class="o">=</span> <span class="n">c</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">)</span><span class="o">**</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">dX</span> <span class="o">=</span> <span class="n">x</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="n">c</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">dX</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="k">return</span> <span class="n">D</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">D</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)),</span> <span class="n">x</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">24</span><span class="p">):</span>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="n">D</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">cheb_diff</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">3</span><span class="o">*</span><span class="n">x</span><span class="p">)</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>    <span class="n">du</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">3</span><span class="o">*</span><span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">3</span><span class="o">*</span><span class="n">x</span><span class="p">))</span>
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    <span class="n">d2u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">6</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">3</span><span class="o">*</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="mi">8</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">3</span><span class="o">*</span><span class="n">x</span><span class="p">))</span>
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;N=</span><span class="si">{</span><span class="n">N</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">: u&#39; の誤差=</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">D</span><span class="w"> </span><span class="o">@</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">du</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">   &quot;</span>
-<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>          <span class="sa">f</span><span class="s2">&quot;u&#39;&#39; の誤差=</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">D</span><span class="w"> </span><span class="o">@</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="o">@</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">d2u</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>N= 8: u&#39; の誤差=7.86e-03   u&#39;&#39; の誤差=3.36e-01
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>N=16: u&#39; の誤差=5.42e-10   u&#39;&#39; の誤差=9.28e-08
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>N=24: u&#39; の誤差=1.29e-13   u&#39;&#39; の誤差=2.01e-11
-</code></pre></div>
-<p><span class="arithmatex">\(N\)</span> を <span class="arithmatex">\(8\to16\)</span> にしただけで <span class="arithmatex">\(1\)</span> 階微分の誤差が <span class="arithmatex">\(7\)</span> 桁下がる。<span class="arithmatex">\(2\)</span> 次精度の差分なら、点数を倍にしても誤差は <span class="arithmatex">\(1/4\)</span>（<span class="arithmatex">\(0.6\)</span> 桁）にしかならない。この <strong>指数収束（スペクトル収束）</strong> が直交多項式を使う最大の見返りである。</p>
-<div class="admonition warning">
-<p class="admonition-title">微分行列は密で条件数が悪い</p>
-<p><span class="arithmatex">\(D\)</span> は <span class="arithmatex">\((N+1)\times(N+1)\)</span> の <strong>密行列</strong> で、差分行列のような疎な帯構造をもたない。しかも <span class="arithmatex">\(D^2\)</span> そのものは <strong>特異</strong> である ── 定数と <span class="arithmatex">\(x\)</span> が <span class="arithmatex">\(D^2\mathbf 1=D^2\mathbf x=\mathbf 0\)</span> という形で核に入るので、通常の意味の条件数は無限大になる。意味があるのは、境界条件を課して内部節点に制限した二階微分行列 <span class="arithmatex">\((D^2)_{1:N,1:N}\)</span> のほうで、こちらの条件数が <span class="arithmatex">\(O(N^4)\)</span>（実測で <span class="arithmatex">\(\approx0.020\,N^4\)</span>、<span class="arithmatex">\(N=64\)</span> で <span class="arithmatex">\(3.3\times10^5\)</span>）で増える。<span class="arithmatex">\(N\)</span> を大きくしすぎると丸め誤差が支配的になるのはこのためである（上の表でも <span class="arithmatex">\(N=24\)</span> の <span class="arithmatex">\(2\)</span> 階微分は <span class="arithmatex">\(1\)</span> 階より <span class="arithmatex">\(2\)</span> 桁悪い）。実用上は <span class="arithmatex">\(N\lesssim100\)</span> 程度にとどめ、それ以上の解像度が要るときは領域を分割する（スペクトル要素法）。</p>
-</div>
-<h2 id="_1">スペクトル法による境界値問題</h2>
-<p>微分行列があれば、微分方程式は連立一次方程式になる。境界値問題</p>
+<p>ここでの未知数は展開係数 <span class="arithmatex">\(a_0,\dots,a_N\)</span> である。係数は積分からではなく、微分方程式と境界条件を満たすように決める。</p>
+<h3 id="_3">比較する境界値問題</h3>
+<p>区間 <span class="arithmatex">\([-1,1]\)</span> で、次の境界値問題をスペクトル法と2次精度の有限差分で解く。</p>
 <div class="arithmatex">\[
-u''-u=f(x)\ \ \text{on}\ [-1,1],
-\qquad u(-1)=u(1)=0
+u''-u=-(2+4x)e^x,\qquad u(-1)=u(1)=0
 \]</div>
-<p>を考える。<span class="arithmatex">\(f(x)=-(2+4x)e^x\)</span> とすると厳密解は <span class="arithmatex">\(u(x)=(1-x^2)e^x\)</span> で、誤差を厳密に測れる。離散化は <span class="arithmatex">\(D^2\)</span> を代入するだけで</p>
-<div class="arithmatex">\[
-(D^2-I)\,\mathbf u=\mathbf f
-\]</div>
-<p>となる。境界条件は、両端に対応する行を単位行（<span class="arithmatex">\(u_0=0\)</span>、<span class="arithmatex">\(u_N=0\)</span>）で置き換えて課す。同じ問題を <span class="arithmatex">\(2\)</span> 次精度の有限差分でも解き、未知数の個数をそろえて比べる。</p>
+<p>厳密解は <span class="arithmatex">\(u(x)=(1-x^2)e^x\)</span> で、数値解の誤差を計算できる。コードの <code>rhs_f</code> は方程式の右辺を返す関数である。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">exact_u</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">return</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">return</span> <span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">rhs_f</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="k">return</span> <span class="o">-</span><span class="p">(</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">4</span><span class="o">*</span><span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="k">return</span> <span class="o">-</span><span class="p">(</span><span class="mi">2</span><span class="o">+</span><span class="mi">4</span><span class="o">*</span><span class="n">x</span><span class="p">)</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 <a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
 <a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">):</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="n">D</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">cheb_diff</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="n">A</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">D</span> <span class="o">@</span> <span class="n">D</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">rhs_f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:],</span> <span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>            <span class="c1"># x=+1 の境界条件 u=0</span>
-<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    <span class="n">A</span><span class="p">[</span><span class="n">N</span><span class="p">,</span> <span class="p">:],</span> <span class="n">A</span><span class="p">[</span><span class="n">N</span><span class="p">,</span> <span class="n">N</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="n">N</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>            <span class="c1"># x=-1 の境界条件 u=0</span>
-<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    <span class="n">err</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">-</span> <span class="n">exact_u</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
-<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;スペクトル法 N=</span><span class="si">{</span><span class="n">N</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">（未知数 </span><span class="si">{</span><span class="n">N</span><span class="o">+</span><span class="mi">1</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2">）: 最大誤差=</span><span class="si">{</span><span class="n">err</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>
-<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="k">for</span> <span class="n">M</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">256</span><span class="p">):</span>
-<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>    <span class="n">h</span><span class="p">,</span> <span class="n">xg</span> <span class="o">=</span> <span class="mi">2</span><span class="o">/</span><span class="n">M</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">M</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>    <span class="n">A</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">M</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="o">/</span><span class="n">h</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
-<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>         <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="n">h</span><span class="o">**</span><span class="mi">2</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="n">h</span><span class="o">**</span><span class="mi">2</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
-<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>    <span class="n">b</span> <span class="o">=</span> <span class="n">rhs_f</span><span class="p">(</span><span class="n">xg</span><span class="p">)</span>
-<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>    <span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:],</span> <span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>
-<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>    <span class="n">A</span><span class="p">[</span><span class="n">M</span><span class="p">,</span> <span class="p">:],</span> <span class="n">A</span><span class="p">[</span><span class="n">M</span><span class="p">,</span> <span class="n">M</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="n">M</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>
-<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>    <span class="n">err</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">-</span> <span class="n">exact_u</span><span class="p">(</span><span class="n">xg</span><span class="p">))</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
-<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;有限差分     M=</span><span class="si">{</span><span class="n">M</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2">（未知数 </span><span class="si">{</span><span class="n">M</span><span class="o">+</span><span class="mi">1</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2">）: 最大誤差=</span><span class="si">{</span><span class="n">err</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="n">xfine</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1001</span><span class="p">)</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">7.2</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xfine</span><span class="p">,</span> <span class="n">exact_u</span><span class="p">(</span><span class="n">xfine</span><span class="p">))</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;$x$&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;$u(x)$&quot;</span><span class="p">)</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>スペクトル法 N= 4（未知数   5）: 最大誤差=9.90e-03
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>スペクトル法 N= 8（未知数   9）: 最大誤差=4.78e-07
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>スペクトル法 N=12（未知数  13）: 最大誤差=2.39e-12
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>スペクトル法 N=16（未知数  17）: 最大誤差=4.00e-15
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>有限差分     M= 16（未知数  17）: 最大誤差=6.88e-03
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>有限差分     M= 64（未知数  65）: 最大誤差=4.32e-04
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>有限差分     M=256（未知数 257）: 最大誤差=2.70e-05
-</code></pre></div>
-<p>未知数 <span class="arithmatex">\(17\)</span> 個どうしで比べると、スペクトル法は <span class="arithmatex">\(4.0\times10^{-15}\)</span>、有限差分は <span class="arithmatex">\(6.9\times10^{-3}\)</span> で、<strong><span class="arithmatex">\(12\)</span> 桁の差</strong> がある。有限差分は未知数を <span class="arithmatex">\(16\)</span> 倍の <span class="arithmatex">\(257\)</span> 個にしても <span class="arithmatex">\(2.7\times10^{-5}\)</span> までしか届かない（<span class="arithmatex">\(M\)</span> を <span class="arithmatex">\(4\)</span> 倍すると誤差が <span class="arithmatex">\(1/16\)</span>、まさに <span class="arithmatex">\(O(h^2)\)</span> である）。同じ精度に達するには天文学的な未知数が必要になる。</p>
+<p>次の図は、同じ図を日本語のラベルを付けて描き直したものである。</p>
 <figure>
-  <img alt="Chebyshev 展開係数の減衰とスペクトル法・有限差分の精度比較" src="../img/spectral_convergence.png" width="900" />
+  <img alt="比較に使う境界値問題の厳密解" src="../img/bvp_problem.png" width="700" />
 <br />
-<figcaption>左：Chebyshev 展開係数 $|c_k|$ の減衰。整関数 $e^x$（青）は超指数的に、解析的だが極が近い $1/(1+25x^2)$（緑）は指数的に、微分できない $|x|$（赤）は $k^{-2}$ の代数的にしか減らない。右：境界値問題 $u''-u=f$ の最大誤差。スペクトル法（青）は未知数 $17$ 個で $10^{-15}$ に達して頭打ちになるのに対し、有限差分（赤）は $O(h^2)$ の直線に沿ってゆっくり下がるだけである。</figcaption>
+<figcaption>厳密解 $u=(1-x^2)e^x$。両端の値が0になる。</figcaption>
+</figure>
+<h3 id="_4">方程式と境界条件から係数を求める</h3>
+<p><span class="arithmatex">\(N\ge2\)</span> とし、Chebyshev点 <span class="arithmatex">\(x_j=\cos(\pi j/N)\)</span> を使う。内部の <span class="arithmatex">\(N-1\)</span> 点では元の方程式を満たす条件を課す。</p>
+<div class="arithmatex">\[
+\sum_{k=0}^{N}a_k[T_k''(x_j)-T_k(x_j)]=-(2+4x_j)e^{x_j},\qquad
+j=1,\dots,N-1
+\]</div>
+<p>両端には境界条件を課す。</p>
+<div class="arithmatex">\[
+\sum_{k=0}^{N}a_kT_k(1)=0,\qquad
+\sum_{k=0}^{N}a_kT_k(-1)=0
+\]</div>
+<p>この <span class="arithmatex">\(N+1\)</span> 個の条件から <span class="arithmatex">\(N+1\)</span> 個の係数を連立一次方程式で求める。このように点を選んで方程式を満たす近似を <strong>選点法</strong> と呼ぶ。ここでは全区間のChebyshev多項式を使うスペクトル選点法である。方程式を満たす条件は内部の選点に課しており、点の間や端点で微分方程式の残差が0になる保証ではない。</p>
+<ul>
+<li><code>cheb.Chebyshev.basis(k)</code> は <span class="arithmatex">\(T_k\)</span> を表す多項式オブジェクトを作る。</li>
+<li><code>q.deriv(2)</code> は多項式 <code>q</code> の2階微分を作り、<code>q.deriv(2)(x)</code> はその値を評価する。</li>
+<li><code>np.column_stack</code> は配列を列として並べる。ここでは各列が <span class="arithmatex">\(T_k''-T_k\)</span> の値に当たる。</li>
+<li><code>np.linalg.solve(A, b)</code> は係数の連立一次方程式を解く。</li>
+<li><code>cheb.Chebyshev(coeff)</code> は係数列から近似解の多項式を作る。<code>solve_spectral(N)</code> はこの多項式と選点を返す。</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">solve_spectral</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">N</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="n">N</span><span class="p">)</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">basis</span> <span class="o">=</span> <span class="p">[</span><span class="n">cheb</span><span class="o">.</span><span class="n">Chebyshev</span><span class="o">.</span><span class="n">basis</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="o">+</span><span class="mi">1</span><span class="p">)]</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">q</span><span class="o">.</span><span class="n">deriv</span><span class="p">(</span><span class="mi">2</span><span class="p">)(</span><span class="n">x</span><span class="p">)</span><span class="o">-</span><span class="n">q</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">basis</span><span class="p">])</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="p">[</span><span class="n">q</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">basis</span><span class="p">]</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="n">A</span><span class="p">[</span><span class="n">N</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="p">[</span><span class="n">q</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">basis</span><span class="p">]</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="n">b</span> <span class="o">=</span> <span class="n">rhs_f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="n">b</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="n">N</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="n">coeff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    <span class="k">return</span> <span class="n">cheb</span><span class="o">.</span><span class="n">Chebyshev</span><span class="p">(</span><span class="n">coeff</span><span class="p">),</span> <span class="n">x</span>
+</code></pre></div>
+<p>0行目は <span class="arithmatex">\(x_0=1\)</span>、<span class="arithmatex">\(N\)</span> 行目は <span class="arithmatex">\(x_N=-1\)</span> に対応するので、それぞれ <span class="arithmatex">\(T_k(1)\)</span> と <span class="arithmatex">\(T_k(-1)\)</span> を並べる。解く未知数は節点値ではなく係数 <span class="arithmatex">\(a_k\)</span> である。</p>
+<p>節点上の最大誤差を計算する。<span class="arithmatex">\(10^{-14}\)</span> 未満では、誤差の桁を比べず判定を表示する。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">):</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">polynomial</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">solve_spectral</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">err</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">polynomial</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">-</span><span class="n">exact_u</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">result</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">err</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">&quot;</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="k">if</span> <span class="n">err</span> <span class="o">&lt;</span> <span class="mf">1e-14</span><span class="p">:</span> <span class="n">result</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;&lt; 1e-14: </span><span class="si">{</span><span class="n">err</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1e-14</span><span class="si">}</span><span class="s2">&quot;</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;スペクトル法 N=</span><span class="si">{</span><span class="n">N</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">（未知数 </span><span class="si">{</span><span class="n">N</span><span class="o">+</span><span class="mi">1</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2">）: &quot;</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>          <span class="sa">f</span><span class="s2">&quot;最大誤差=</span><span class="si">{</span><span class="n">result</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>スペクトル法 N= 4（未知数   5）: 最大誤差=9.90e-03
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>スペクトル法 N= 8（未知数   9）: 最大誤差=4.78e-07
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>スペクトル法 N=12（未知数  13）: 最大誤差=2.39e-12
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>スペクトル法 N=16（未知数  17）: 最大誤差=&lt; 1e-14: True
+</code></pre></div>
+<h3 id="_5">有限差分で同じ問題を解く</h3>
+<p>有限差分でも、同じ微分方程式と境界条件を使う。等間隔の <span class="arithmatex">\(M+1\)</span> 点 <span class="arithmatex">\(x_j=-1+jh\)</span> を使い、刻みを <span class="arithmatex">\(h=2/M\)</span> とする。<span class="arithmatex">\(u_j=u(x_j)\)</span> とし、内部点では</p>
+<div class="arithmatex">\[
+u''(x_j)\approx\frac{u_{j-1}-2u_j+u_{j+1}}{h^2}
+\]</div>
+<p>を代入する。未知数は各節点の値 <span class="arithmatex">\(u_j\)</span> である。連立一次方程式の行列では、内部の行の対角に <span class="arithmatex">\(-2/h^2-1\)</span>、その両隣に <span class="arithmatex">\(1/h^2\)</span> を置く。対角の <span class="arithmatex">\(-1\)</span> は、方程式の <span class="arithmatex">\(-u\)</span> の項に当たる。両端の節点値は、同じ境界条件 <span class="arithmatex">\(u(\pm1)=0\)</span> で決める。</p>
+<ul>
+<li><code>np.diag(v, 1)</code> は、対角の1つ上に <code>v</code> を並べた行列を作る。<code>-1</code> なら1つ下に並べる。</li>
+<li><code>solve_fd(M)</code> は、節点値の数値解と節点を返す。</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">solve_fd</span><span class="p">(</span><span class="n">M</span><span class="p">):</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">h</span><span class="p">,</span> <span class="n">xg</span> <span class="o">=</span> <span class="mi">2</span><span class="o">/</span><span class="n">M</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">M</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="n">diagonal</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">M</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="o">/</span><span class="n">h</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="n">off</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="n">h</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">diagonal</span><span class="p">)</span><span class="o">+</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">off</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">+</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">off</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="n">b</span> <span class="o">=</span> <span class="n">rhs_f</span><span class="p">(</span><span class="n">xg</span><span class="p">)</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>    <span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:],</span> <span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    <span class="n">A</span><span class="p">[</span><span class="n">M</span><span class="p">,</span> <span class="p">:],</span> <span class="n">A</span><span class="p">[</span><span class="n">M</span><span class="p">,</span> <span class="n">M</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="n">M</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="n">xg</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">for</span> <span class="n">M</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">256</span><span class="p">):</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="n">numerical</span><span class="p">,</span> <span class="n">xg</span> <span class="o">=</span> <span class="n">solve_fd</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">err</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">numerical</span><span class="o">-</span><span class="n">exact_u</span><span class="p">(</span><span class="n">xg</span><span class="p">))</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;有限差分     M=</span><span class="si">{</span><span class="n">M</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2">（未知数 </span><span class="si">{</span><span class="n">M</span><span class="o">+</span><span class="mi">1</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2">）: &quot;</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>          <span class="sa">f</span><span class="s2">&quot;最大誤差=</span><span class="si">{</span><span class="n">err</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>有限差分     M= 16（未知数  17）: 最大誤差=6.88e-03
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>有限差分     M= 64（未知数  65）: 最大誤差=4.32e-04
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>有限差分     M=256（未知数 257）: 最大誤差=2.70e-05
+</code></pre></div>
+<h3 id="_6">解と誤差の比較</h3>
+<p>どちらも境界条件を含む連立一次方程式の未知数の個数で比べる。スペクトル法は <span class="arithmatex">\(N+1\)</span> 個の係数、有限差分は <span class="arithmatex">\(M+1\)</span> 個の節点値である。同じ未知数の個数は、計算時間の同等性を意味しない。</p>
+<p>次は両方とも9未知数の例である。スペクトル法は近似多項式を区間全体で評価し、有限差分の節点値は線で結んで描く。右側の誤差は各手法の内部節点での値であり、異なる場所に置かれた点の誤差である。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">N_compare</span> <span class="o">=</span> <span class="mi">8</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">polynomial</span><span class="p">,</span> <span class="n">xs</span> <span class="o">=</span> <span class="n">solve_spectral</span><span class="p">(</span><span class="n">N_compare</span><span class="p">)</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">uf</span><span class="p">,</span> <span class="n">xg</span> <span class="o">=</span> <span class="n">solve_fd</span><span class="p">(</span><span class="n">N_compare</span><span class="p">)</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xfine</span><span class="p">,</span> <span class="n">exact_u</span><span class="p">(</span><span class="n">xfine</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;gray&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Exact&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xfine</span><span class="p">,</span> <span class="n">polynomial</span><span class="p">(</span><span class="n">xfine</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;tab:blue&quot;</span><span class="p">,</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>             <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Spectral: 9 coeffs&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xg</span><span class="p">,</span> <span class="n">uf</span><span class="p">,</span> <span class="s2">&quot;s--&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;tab:red&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;FD: 9 values&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="n">es_node</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">polynomial</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span><span class="o">-</span><span class="n">exact_u</span><span class="p">(</span><span class="n">xs</span><span class="p">))</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="n">ef_node</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">uf</span><span class="o">-</span><span class="n">exact_u</span><span class="p">(</span><span class="n">xg</span><span class="p">))</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">xs</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">es_node</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;o-&quot;</span><span class="p">,</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>                 <span class="n">color</span><span class="o">=</span><span class="s2">&quot;tab:blue&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Spectral&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">xg</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">ef_node</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;s-&quot;</span><span class="p">,</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>                 <span class="n">color</span><span class="o">=</span><span class="s2">&quot;tab:red&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;FD&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;$x$&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;$u(x)$&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;$x$&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;interior-node error&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a><span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span>
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span>
+<a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<p>次の図は、同じ図を日本語のラベルを付けて描き直したものである。</p>
+<figure>
+  <img alt="同じ未知数の個数でのスペクトル法と有限差分の解" src="../img/bvp_solution.png" width="1000" />
+<br />
+<figcaption>両方とも9未知数。左は厳密解と数値解、右は各手法の内部節点での絶対誤差。スペクトル法の青線は厳密解とほぼ重なり、有限差分の赤い四角は等間隔点の値を示す。</figcaption>
+</figure>
+<p>未知数の個数 <span class="arithmatex">\(n\)</span> を増やしたときの、各手法の節点上の最大誤差も比べる。台形則とGauss求積の比較と同じく、両対数と縦軸だけ対数の2通りの軸で描く。</p>
+<ul>
+<li>左の破線は <span class="arithmatex">\(n^{-2}\)</span> に比例する目安の線である。</li>
+<li>右の破線は、スペクトル法の最初の2点を通る <span class="arithmatex">\(e^{-cn}\)</span> である。<code>rate_s</code> はその <span class="arithmatex">\(c\)</span> に当たる。</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">Ns</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">Ms</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="mi">512</span><span class="p">])</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">es</span><span class="p">,</span> <span class="n">ef</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="n">Ns</span><span class="p">:</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    <span class="n">polynomial</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">solve_spectral</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="n">es</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">polynomial</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">-</span><span class="n">exact_u</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="k">for</span> <span class="n">M</span> <span class="ow">in</span> <span class="n">Ms</span><span class="p">:</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>    <span class="n">numerical</span><span class="p">,</span> <span class="n">xg</span> <span class="o">=</span> <span class="n">solve_fd</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>    <span class="n">ef</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">numerical</span><span class="o">-</span><span class="n">exact_u</span><span class="p">(</span><span class="n">xg</span><span class="p">))</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="n">es</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">es</span><span class="p">,</span> <span class="mf">1e-16</span><span class="p">)</span>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="n">ns</span><span class="p">,</span> <span class="n">nf</span> <span class="o">=</span> <span class="n">Ns</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">Ms</span><span class="o">+</span><span class="mi">1</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="n">rate_s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">es</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="n">es</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="o">/</span><span class="p">(</span><span class="n">ns</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">ns</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="n">nl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">19</span><span class="p">)</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">nf</span><span class="p">,</span> <span class="n">ef</span><span class="p">,</span> <span class="s2">&quot;o-&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;C3&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Finite difference&quot;</span><span class="p">)</span>
+<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">ns</span><span class="p">,</span> <span class="n">es</span><span class="p">,</span> <span class="s2">&quot;s-&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;C0&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Spectral&quot;</span><span class="p">)</span>
+<a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">nf</span><span class="p">,</span> <span class="mf">8.0</span><span class="o">/</span><span class="n">nf</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;gray&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;$\propto n^{-2}$&quot;</span><span class="p">)</span>
+<a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">nf</span><span class="p">[:</span><span class="mi">3</span><span class="p">],</span> <span class="n">ef</span><span class="p">[:</span><span class="mi">3</span><span class="p">],</span> <span class="s2">&quot;o-&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;C3&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Finite difference&quot;</span><span class="p">)</span>
+<a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">ns</span><span class="p">,</span> <span class="n">es</span><span class="p">,</span> <span class="s2">&quot;s-&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;C0&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Spectral&quot;</span><span class="p">)</span>
+<a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">nl</span><span class="p">,</span> <span class="n">es</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">rate_s</span><span class="o">*</span><span class="p">(</span><span class="n">nl</span><span class="o">-</span><span class="n">ns</span><span class="p">[</span><span class="mi">0</span><span class="p">])),</span> <span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;gray&quot;</span><span class="p">,</span>
+<a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a>                 <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;$\propto e^{-cn}$&quot;</span><span class="p">)</span>
+<a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a><span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span>
+<a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;number of unknowns&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;maximum node error&quot;</span><span class="p">)</span>
+<a id="__codelineno-14-25" name="__codelineno-14-25" href="#__codelineno-14-25"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<a id="__codelineno-14-26" name="__codelineno-14-26" href="#__codelineno-14-26"></a><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<a id="__codelineno-14-27" name="__codelineno-14-27" href="#__codelineno-14-27"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<p>次の図は、同じ図を日本語のラベルを付けて描き直したものである。</p>
+<figure>
+  <img alt="未知数の個数と境界値問題の誤差" src="../img/bvp_convergence.png" width="1000" />
+<br />
+<figcaption>横軸は境界条件を含む連立一次方程式の未知数の個数、縦軸は各手法の節点上の最大誤差。左は両対数、右は縦軸だけ対数で、破線は目安の線である。表示に限り、$10^{-16}$ 未満を $10^{-16}$ としている。</figcaption>
+</figure>
+<p>有限差分の誤差は <span class="arithmatex">\(h=2/M\)</span> の2乗に比例し、<span class="arithmatex">\(n=M+1\)</span> なので、左の図で傾き <span class="arithmatex">\(-2\)</span> の直線に近づく。これは2次精度に当たる。スペクトル法の誤差は、右の図で破線より下へ曲がる。厳密解 <span class="arithmatex">\((1-x^2)e^x\)</span> は、複素数の範囲に広げても発散する点をもたない。そのため、誤差はどの <span class="arithmatex">\(e^{-cn}\)</span> よりも速く減る。これもスペクトル精度である。<span class="arithmatex">\(10^{-15}\)</span> 付近で減らなくなるのは丸め誤差のためである。</p>
+<p>未知数17個では、スペクトル法の節点誤差は <span class="arithmatex">\(10^{-14}\)</span> 未満、有限差分は約 <span class="arithmatex">\(6.9\times10^{-3}\)</span> となる。この例でスペクトル法が少ない係数で高精度となるのは、解が解析的で全区間の多項式によく近似されるためである。有限差分は区間数を4倍にすると誤差が約 <span class="arithmatex">\(1/16\)</span> になる。</p>
+<p>展開係数の減衰も比較する。<code>cheb.chebfit(x, y, 80)</code> は、指定点の値に最小二乗で80次のChebyshev展開を当てはめる。ここではChebyshev点201個を使い、0や丸め誤差に近い係数を対数軸から除く。偶関数のRunge関数と <span class="arithmatex">\(|x|\)</span> では、理論上0の奇数次係数も除く。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">xc_fit</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">201</span><span class="p">)</span><span class="o">/</span><span class="mi">200</span><span class="p">)</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">&quot;exp&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;Runge&quot;</span><span class="p">,</span> <span class="n">runge</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;abs&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">)):</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="n">coeff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">cheb</span><span class="o">.</span><span class="n">chebfit</span><span class="p">(</span><span class="n">xc_fit</span><span class="p">,</span> <span class="n">f</span><span class="p">(</span><span class="n">xc_fit</span><span class="p">),</span> <span class="mi">80</span><span class="p">))</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">coeff</span><span class="p">))</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    <span class="n">mask</span> <span class="o">=</span> <span class="n">coeff</span> <span class="o">&gt;</span> <span class="mf">1e-14</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    <span class="k">if</span> <span class="n">name</span> <span class="o">!=</span> <span class="s2">&quot;exp&quot;</span><span class="p">:</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>        <span class="n">mask</span> <span class="o">&amp;=</span> <span class="n">k</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">k</span><span class="p">[</span><span class="n">mask</span><span class="p">],</span> <span class="n">coeff</span><span class="p">[</span><span class="n">mask</span><span class="p">],</span> <span class="s2">&quot;o&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;degree k&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;$|c_k|$&quot;</span><span class="p">)</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<p>次の図は、同じ図を日本語のラベルを付けて描き直したものである。</p>
+<figure>
+  <img alt="Chebyshev展開係数の減衰" src="../img/coefficient_decay.png" width="1000" />
+<br />
+<figcaption>$e^x$、Runge関数、$|x|$ のChebyshev係数の大きさ。最初の2つは速く減り、微分できない点をもつ $|x|$ は代数的に減る。</figcaption>
 </figure>
 <div class="admonition note">
-<p class="admonition-title">スペクトル収束が起きる条件</p>
-<p>この劇的な差は <strong>解が滑らかなとき</strong> だけの話である。より正確に言えば、幾何級数的な指数収束 <span class="arithmatex">\(O(\rho^{-N})\)</span> が出るのは、解が実区間を囲む複素近傍（Bernstein 楕円）まで解析接続できるときである。<span class="arithmatex">\(C^\infty\)</span> でも解析的でない解なら、<span class="arithmatex">\(N\)</span> のどんな冪よりは速く減る <strong>超代数収束</strong> にはなるが、必ずしも指数収束ではない。左図が示すように、係数の減衰の速さは関数の滑らかさを映しており、<span class="arithmatex">\(|x|\)</span> のように微分できない点があると代数的な減衰まで落ちる。衝撃波・接触不連続・折れ曲がった境界のある問題では、スペクトル法の優位は失われ、Gibbs 現象（第2回）まで顔を出す。滑らかな解と単純な形状 ── 乱流の直接数値計算や気象モデルの水平方向 ── がスペクトル法の主戦場である。</p>
+<p class="admonition-title">スペクトル精度が得られる条件</p>
+<p>スペクトル精度が得られるのは、解が滑らかな場合である。誤差が <span class="arithmatex">\(\rho^{-N}\)</span>（<span class="arithmatex">\(\rho&gt;1\)</span>）の速さで減る指数収束は、解が実区間を囲む複素平面の領域まで解析接続できる場合に得られる。何回でも微分できるが解析的でない解では、スペクトル精度は得られるものの、指数収束になるとは限らない。上の図の <span class="arithmatex">\(|x|\)</span> のように微分できない点があると、係数は代数的にしか減らない。</p>
+<p>衝撃波や接触不連続のある問題では、Gibbs 現象（第2回）が現れ、スペクトル法の利点は失われる。スペクトル法は、乱流の直接数値計算や気象モデルの水平方向のように、解が滑らかで領域の形が単純な問題でよく使われる。</p>
 </div>
-<h2 id="_2">まとめ</h2>
+<h2 id="_7">まとめ</h2>
 <ul>
-<li><strong>Gauss–Legendre 求積</strong> は節点を <span class="arithmatex">\(P_n\)</span> の零点に取ることで、<span class="arithmatex">\(n\)</span> 点で <span class="arithmatex">\(2n-1\)</span> 次までの多項式を厳密に積分する。<span class="arithmatex">\(5\)</span> 点公式は <span class="arithmatex">\(9\)</span> 次まで機械精度、<span class="arithmatex">\(10\)</span> 次で <span class="arithmatex">\(2.9\times10^{-3}\)</span> の誤差が出て理論の境目が見えた。</li>
-<li>多項式でない <span class="arithmatex">\(e^x\cos 4x\)</span> でも、同じ節点数で台形則が <span class="arithmatex">\(O(n^{-2})\)</span> なのに対し Gauss は <span class="arithmatex">\(n=16\)</span> で機械精度に達する。</li>
-<li><strong>Chebyshev 微分行列</strong> <span class="arithmatex">\(D\)</span> は補間多項式の微分を行列で表したもので、<span class="arithmatex">\(N=24\)</span> で <span class="arithmatex">\(1\)</span> 階微分の誤差が <span class="arithmatex">\(1.3\times10^{-13}\)</span> になる。密行列であること、そして境界条件を課した二階微分行列の条件数が <span class="arithmatex">\(O(N^4)\)</span> で増えること（<span class="arithmatex">\(D^2\)</span> 自体は定数と <span class="arithmatex">\(x\)</span> を核にもつ特異行列である）は代償になる。</li>
-<li><span class="arithmatex">\(D\)</span> を代入すれば微分方程式は連立一次方程式になる（<strong>スペクトル法</strong>）。<span class="arithmatex">\(u''-u=f\)</span> では未知数 <span class="arithmatex">\(17\)</span> 個で誤差 <span class="arithmatex">\(4.0\times10^{-15}\)</span>、同じ未知数の <span class="arithmatex">\(2\)</span> 次精度差分（<span class="arithmatex">\(6.9\times10^{-3}\)</span>）と <span class="arithmatex">\(12\)</span> 桁の差がついた。</li>
-<li>ただしこの <strong>指数収束は解が滑らかな場合に限る</strong>（幾何級数的な減衰には複素近傍への解析接続が要る）。微分できない点や不連続があれば代数収束に落ちる。</li>
+<li>Gauss–Legendre求積は、<span class="arithmatex">\(n\)</span> 点で <span class="arithmatex">\(2n-1\)</span> 次までの多項式を厳密に積分する。</li>
+<li>スペクトル法では解をChebyshev展開し、方程式と境界条件から係数を求める。</li>
+<li>有限差分では近傍の節点を使って微分を近似し、節点上の値を求める。</li>
+<li>この滑らかな解の例では、スペクトル法は同じ未知数の個数で有限差分より小さな誤差となる。</li>
+<li>収束の速さは解の性質に依存し、どの問題でも同じ高精度が得られるとは限らない。</li>
 </ul>
-<p>理論を確かめたら <a href="../exercises/">演習問題</a> に進む。次の第13回からは、関数ではなく <strong>データの行列</strong> を直交な方向に分解する ── 特異値分解に話を移す。</p>
+<p>理論を確かめたら <a href="../exercises/">演習問題</a> に進む。次の第13回からは、データの行列を直交な方向に分解する特異値分解を扱う。</p>
 
 
 
